@@ -155,6 +155,32 @@ tr.clk{cursor:pointer}tr.clk:hover td{background:#141b28}
 .frbox iframe{width:100%;height:72vh;min-height:480px;display:block;border:0;background:#111}
 .backbtn{background:#141b28;border:1px solid var(--line2);color:var(--ink);font:800 12px Inter;padding:8px 14px;border-radius:9px;cursor:pointer}
 
+/* marcos */
+.mhero{display:flex;gap:14px;align-items:stretch;margin-bottom:14px;flex-wrap:wrap}
+.mhero-l{background:linear-gradient(135deg,#2E3192,#5b6bff);border-radius:16px;padding:16px 22px;display:flex;align-items:center;gap:14px;min-width:230px;box-shadow:var(--shadow)}
+.mh-big{font:900 46px Inter;color:#fff;line-height:.9}
+.mh-lbl{font:700 11px Inter;color:#dfe4ff;line-height:1.45}.mh-lbl b{color:#fff;font-size:13px}
+.mleg{display:flex;flex-wrap:wrap;gap:16px;margin:4px 2px 14px;font:700 11px Inter;color:var(--mut)}
+.mleg i{display:inline-block;width:11px;height:11px;border-radius:3px;margin-right:6px;vertical-align:-1px}
+.mcg{display:grid;grid-template-columns:repeat(auto-fill,minmax(248px,1fr));gap:12px}
+.mcard{position:relative;background:linear-gradient(180deg,var(--panel),var(--panel2));border:1px solid var(--line);border-left:4px solid var(--mc);border-radius:13px;padding:13px 14px;transition:.15s}
+.mcard:hover{transform:translateY(-2px);box-shadow:var(--shadow);border-color:var(--line2)}
+.mc-top{display:flex;justify-content:space-between;align-items:center;margin-bottom:7px}
+.mc-cat{font:900 9.5px Inter;letter-spacing:.09em}
+.mc-bdg{font:800 9px Inter;padding:3px 8px;border-radius:20px;letter-spacing:.04em}
+.mc-pred{font:800 14px Inter;color:#fff;line-height:1.2}
+.mc-sub{font:700 10.5px Inter;color:var(--mut);margin-top:2px}
+.mc-date{font:900 20px Inter;color:#fff;margin:9px 0 7px;display:flex;align-items:baseline;gap:9px}
+.mc-dd{font:800 10.5px Inter}
+.mc-bar{height:7px;background:#0c121d;border-radius:6px;overflow:hidden;border:1px solid var(--line)}
+.mc-bar i{display:block;height:100%;border-radius:6px}
+.mc-foot{display:flex;justify-content:space-between;margin-top:7px;font:700 10px Inter;color:var(--mut2)}
+.lp{display:flex;flex-direction:column;gap:7px}
+.lprow{background:#0c121d;border:1px solid var(--line);border-radius:10px;padding:9px 11px;display:flex;justify-content:space-between;align-items:center;gap:10px}
+.lprow b{font:800 12px Inter;color:#fff}.lp-p{font:800 8.5px Inter;color:#aeb6ff;background:rgba(46,49,146,.3);padding:2px 7px;border-radius:12px;margin-left:8px;text-transform:uppercase}
+.lp-d{font:700 10.5px Inter;color:var(--mut);text-align:right;max-width:52%}
+.mconf{margin-top:12px;background:rgba(40,198,230,.08);border:1px solid rgba(40,198,230,.3);border-radius:10px;padding:10px 12px;font:600 11.5px Inter;color:#bfeaf3;line-height:1.5}
+
 /* curve */
 .curvewrap{overflow-x:auto}
 .leg-s{display:flex;gap:16px;flex-wrap:wrap;font:700 11.5px Inter;color:var(--mut);margin-top:10px}
@@ -330,6 +356,15 @@ const PROJ=[
  {f:'maquete.html',t:'Maquete 3D geral da obra',d:'IFC pré-moldado · patolagem guindaste',ic:'🏢'}
 ];
 
+/* ===================== MARCOS (datas da LB2 · 219-EGK-CF-LEGACY-LB02-S49) ===================== */
+/* lb2 = Finish do cronograma vigente LB2 · base = linha de base anterior · pct = % plano */
+const MARCOS={"fundacao":[{"predio":"Prédio da Extração","lb2":"2027-02-12","base":"2026-11-11","pct":40},{"predio":"Prédio Prensa e Pluma","lb2":"2027-02-03","base":"2026-10-27","pct":19},{"predio":"Central CIP","lb2":"2027-03-17","base":"2026-11-26","pct":19},{"predio":"Silo de Borra","lb2":"2027-04-30","base":"2026-12-18","pct":0},{"predio":"Subestação","lb2":"2027-01-18","base":"2026-12-15","pct":0},{"predio":"Eletrocentro","lb2":"2027-07-14","base":"2027-01-11","pct":21},{"predio":"Alteamento Café Torrado","lb2":"2027-04-06","base":"2027-02-23","pct":0},{"predio":"Sala de Painéis do Canteiro","lb2":"2027-01-25","base":"2026-10-29","pct":0},{"predio":"Coffe Point / Sanitários","lb2":"2027-04-02","base":"2026-11-05","pct":13},{"predio":"Passarela Operação","lb2":"2027-05-14","base":"2027-02-26","pct":0}],"piso":[{"predio":"Prédio da Extração","lb2":"2027-02-19","base":"2026-12-01","pct":0},{"predio":"Prédio Prensa e Pluma","lb2":"2027-03-16","base":"2026-11-13","pct":0},{"predio":"Central CIP","lb2":"2027-04-13","base":"2026-11-27","pct":0},{"predio":"Alteamento Café Torrado","lb2":"2027-06-22","base":"2027-03-15","pct":0},{"predio":"Coffe Point / Sanitários","lb2":"2027-04-22","base":"2026-12-02","pct":0}],"pipe":[{"predio":"Pipes Trecho A","lb2":"2026-10-30","base":"2026-11-03","pct":100},{"predio":"Pipes Trecho B","lb2":"2027-01-27","base":"2026-11-26","pct":15},{"predio":"Pipe Trecho C","lb2":"2027-01-06","base":"2026-11-04","pct":14},{"predio":"Pipe Trecho D","lb2":"2027-01-05","base":"2026-11-06","pct":42},{"predio":"Pipe Trecho E","lb2":"2027-05-12","base":"2027-01-04","pct":0},{"predio":"Pipe Rack s/ armazém","nome":"Fund. Internas Eixo PC","lb2":"2027-07-02","base":"2027-03-22","pct":44},{"predio":"Pipe Rack s/ armazém","nome":"Fund. Internas Eixo PF/PE","lb2":"2027-06-30","base":"2027-03-22","pct":18},{"predio":"Pipe Rack s/ armazém","nome":"Fund. Internas Eixo PG","lb2":"2027-07-13","base":"2027-03-22","pct":0},{"predio":"Pipe Rack s/ armazém","nome":"Fund. Externas Eixo PI/PH (Prensa)","lb2":"2027-02-24","base":"2027-03-05","pct":0},{"predio":"Pipe Rack s/ armazém","nome":"Fund. Externas Eixo PB/PA (Fábrica)","lb2":"2027-04-22","base":"2027-03-05","pct":0}],"gerais":[{"nome":"Reforma do Refeitório","lb2":"2026-12-11","base":"2026-11-12"},{"nome":"Metálica · Silo de Borra","lb2":"2027-06-22","base":"2027-02-25"},{"nome":"Metálica · Alteamento Café","lb2":"2027-06-16","base":"2027-06-01"},{"nome":"Civil · Coffe Point / CCM","lb2":"2027-07-21","base":"2027-05-18"},{"nome":"Metálica · Pipe Racks","lb2":"2027-09-30","base":"2027-08-04"},{"nome":"Finalização · Extração","lb2":"2027-09-27","base":"2027-08-25"},{"nome":"Finalização · Prensa e Pluma","lb2":"2028-05-16","base":"2028-04-17"},{"nome":"Equipe Eletromecânica","lb2":"2027-05-25","base":"2027-05-24"},{"nome":"Conclusão Geral → TAP","lb2":"2028-05-22","base":"2028-05-26"}]};
+const CAT={fundacao:{tag:'FUNDAÇÃO',desc:'Concretagem de blocos e vigas (fundação)',cor:'#5b6bff'},piso:{tag:'PISO 0',desc:'Piso de concreto armado · nível zero',cor:'#28c6e6'},pipe:{tag:'BASES DE PIPE',desc:'Fundações dos pipe racks (blocos e vigas)',cor:'#F8931D'}};
+const parseD=s=>{const p=s.split('-');return new Date(+p[0],+p[1]-1,+p[2]);};
+const daysTo=iso=>Math.ceil((parseD(iso)-new Date(new Date().toDateString()))/864e5);
+const fmtD=iso=>{const p=iso.split('-');return p[2]+'/'+p[1]+'/'+p[0];};
+function mStatus(pct,lb2){if(pct>=100)return{c:'#2bd576',l:'CONCLUÍDO'};const d=daysTo(lb2);if(d<0)return{c:'#ff4d4d',l:'ATRASADO'};if(d<=30)return{c:'#F8931D',l:'≤30 DIAS'};if(d<=90)return{c:'#f6c343',l:'≤90 DIAS'};return{c:'#2bd576',l:'NO PRAZO'};}
+
 /* ===================== PERFIS / USUÁRIOS ===================== */
 const PERFIS={
  admin:{label:'Planejamento',cls:'',edit:'all',escopo:'Acesso total · edita tudo'},
@@ -396,8 +431,8 @@ let apTimer=null;
 function startApSync(){fetchAp().then(()=>{if(CUR&&(VIEW==='apont'||VIEW==='painel'))render();});if(apTimer)clearInterval(apTimer);apTimer=setInterval(()=>fetchAp().then(()=>{if(CUR&&VIEW==='apont')render();}),10000);}
 
 /* ===================== MÓDULOS ===================== */
-const MODS=['painel','cronograma','pcp','apont','levant','efetivo','estacas','proj','refeitorio'];
-const MODLABEL={painel:'Painel',cronograma:'Cronograma',pcp:'PCP',apont:'Apontamento',levant:'Levantamento',efetivo:'Efetivo',estacas:'Estacas',proj:'Projetos 3D',refeitorio:'Refeitório'};
+const MODS=['painel','cronograma','marcos','pcp','apont','levant','efetivo','estacas','proj','refeitorio'];
+const MODLABEL={painel:'Painel',cronograma:'Cronograma',marcos:'Marcos',pcp:'PCP',apont:'Apontamento',levant:'Levantamento',efetivo:'Efetivo',estacas:'Estacas',proj:'Projetos 3D',refeitorio:'Refeitório'};
 let VIEW='painel',apState=null;
 
 function go(v){VIEW=v;document.querySelectorAll('#nav button').forEach(b=>b.classList.toggle('on',b.dataset.v===v));render();window.scrollTo({top:0,behavior:'smooth'});}
@@ -406,6 +441,7 @@ function render(){
  const m=$('#main');
  if(VIEW==='painel')m.innerHTML=vPainel();
  else if(VIEW==='cronograma')m.innerHTML=vCronograma();
+ else if(VIEW==='marcos')m.innerHTML=vMarcos();
  else if(VIEW==='pcp')m.innerHTML=vPCP();
  else if(VIEW==='apont')m.innerHTML=vApont();
  else if(VIEW==='levant')m.innerHTML=vLevant();
@@ -472,6 +508,79 @@ function vCronograma(){
    <div class="lbl" style="margin-bottom:10px">Leitura</div>
    <p style="font:600 13px Inter;color:var(--mut);line-height:1.6">A obra está <b style="color:var(--ok)">no traço da LB2</b>: realizado ${STATUS.real}% = previsto ${STATUS.prev}% em ${STATUS.sem}, desvio ${STATUS.desvio}%. A tendência acompanha a LB2 até 100% em S96 (28/05/2028). Os PCPs do painel são o detalhamento de curto prazo dessa mesma linha — a aceleração da Extração (meta 18/12) está à frente da LB2, que só prevê essas etapas em jan–fev/27.</p>
  </div>`;
+}
+
+/* ---- MARCOS ---- */
+function marcoCard(catKey,m){
+ const c=CAT[catKey],st=mStatus(m.pct,m.lb2),d=daysTo(m.lb2);
+ const dd=m.pct>=100?'✓ concluído':(d>=0?d+' dias':Math.abs(d)+'d atrasado');
+ return `<div class="mcard" style="--mc:${st.c}">
+   <div class="mc-top"><span class="mc-cat" style="color:${c.cor}">${c.tag}</span><span class="mc-bdg" style="background:${st.c}1e;color:${st.c};border:1px solid ${st.c}55">${st.l}</span></div>
+   <div class="mc-pred">${esc(m.predio)}</div>
+   ${m.nome?`<div class="mc-sub">${esc(m.nome)}</div>`:'<div class="mc-sub">'+c.desc+'</div>'}
+   <div class="mc-date">${fmtD(m.lb2)}<span class="mc-dd" style="color:${st.c}">${dd}</span></div>
+   <div class="mc-bar"><i style="width:${m.pct}%;background:${st.c}"></i></div>
+   <div class="mc-foot"><span>${m.pct}% exec. (plano)</span><span class="mono">LB ant. ${fmtD(m.base)}</span></div>
+ </div>`;
+}
+function marcoSec(catKey){
+ const c=CAT[catKey],arr=MARCOS[catKey];
+ return `<div class="sec"><div class="ttl"><span class="lbl"><i style="display:inline-block;width:10px;height:10px;border-radius:3px;background:${c.cor};margin-right:7px;vertical-align:0"></i>${c.tag} · <span style="color:var(--mut);font-weight:700">${c.desc}</span></span><span class="r">${arr.length} marcos</span></div><div class="mcg">${arr.map(m=>marcoCard(catKey,m)).join('')}</div></div>`;
+}
+function vMarcos(){
+ const tap=MARCOS.gerais.find(x=>/TAP/.test(x.nome))||MARCOS.gerais[MARCOS.gerais.length-1];
+ const all=[].concat(MARCOS.fundacao,MARCOS.piso,MARCOS.pipe);
+ const done=all.filter(m=>m.pct>=100).length;
+ const late=all.filter(m=>mStatus(m.pct,m.lb2).l==='ATRASADO').length;
+ const near=all.filter(m=>{const l=mStatus(m.pct,m.lb2).l;return l==='≤30 DIAS'||l==='≤90 DIAS';}).length;
+ return `
+ <div class="ttl"><span class="lbl">Marcos da obra · Gestão à vista (Last Planner)</span><span class="r">datas da LB2 vigente · status ${STATUS.data}</span></div>
+ <div class="mhero">
+   <div class="mhero-l"><div class="mh-big mono">${daysTo(tap.lb2)}</div><div class="mh-lbl">dias para a<br>Conclusão Geral → TAP<br><b>${fmtD(tap.lb2)}</b></div></div>
+   <div class="kstrip" style="flex:1;min-width:280px">
+     <div class="kpi b"><div class="v mono">${all.length}</div><div class="l">Marcos monitorados</div></div>
+     <div class="kpi g"><div class="v mono">${done}</div><div class="l">Concluídos</div></div>
+     <div class="kpi o"><div class="v mono">${near}</div><div class="l">Próximos (≤90 d)</div></div>
+     <div class="kpi ${late?'r':'g'}"><div class="v mono">${late}</div><div class="l">Atrasados vs LB2</div></div>
+   </div>
+ </div>
+ <div class="mleg"><span><i style="background:#2bd576"></i>Concluído / no prazo</span><span><i style="background:#f6c343"></i>≤90 dias</span><span><i style="background:#F8931D"></i>≤30 dias</span><span><i style="background:#ff4d4d"></i>Atrasado vs LB2</span><span><i style="background:#8893a9"></i>hoje</span></div>
+ <div class="sec card pad"><div class="ttl" style="margin-bottom:6px"><span class="lbl">Plano mestre · linha do tempo dos marcos</span><span class="r">finalizações / entregas contratuais (LB2)</span></div><div id="mtl" style="min-height:220px">carregando…</div></div>
+ ${marcoSec('fundacao')}
+ ${marcoSec('piso')}
+ ${marcoSec('pipe')}
+ <div class="sec grid2">
+   <div class="card pad"><div class="lbl" style="margin-bottom:10px">Marcos contratuais / finalizações (LB2)</div>
+     <div style="overflow-x:auto"><table><thead><tr><th>Marco</th><th class="n">Data LB2</th><th class="n">Prazo</th></tr></thead><tbody>
+     ${MARCOS.gerais.map(g=>{const st=mStatus(0,g.lb2),d=daysTo(g.lb2);return `<tr><td>${esc(g.nome)}</td><td class="n mono">${fmtD(g.lb2)}</td><td class="n"><span class="chip" style="background:${st.c}1e;color:${st.c}">${d>=0?d+' d':'vencido'}</span></td></tr>`;}).join('')}
+     </tbody></table></div>
+   </div>
+   <div class="card pad"><div class="lbl" style="margin-bottom:10px">Last Planner · ritmo da obra</div>
+     <div class="lp">${[['Plano mestre','mensal','marcos da LB2 + caminho crítico'],['Planejamento de fase','por marco','pull planning: do marco para trás'],['Lookahead 6 semanas','semanal','remover restrições antes de liberar'],['Plano semanal (PCP)','semanal','só entra tarefa sem restrição'],['Huddle diário','diário','o que fizemos, faremos, o que impede']].map(x=>`<div class="lprow"><div><b>${x[0]}</b><span class="lp-p">${x[1]}</span></div><div class="lp-d">${x[2]}</div></div>`).join('')}</div>
+     <div class="mconf">O <b>apontamento</b> fecha o avanço de cada marco (quantidade executada por atividade); o <b>levantamento REV-06</b> é a conferência do executado — concreto/aço previsto por frente. A data de cada marco vem da <b>LB2 vigente</b> (cronograma 219-EGK-CF-LEGACY-LB02-S49).</div>
+   </div>
+ </div>`;
+}
+function drawMarcoTL(host){
+ if(!host)return;
+ const W=Math.max(host.clientWidth||900,620),H=210,pL=12,pR=12;
+ const ms=MARCOS.gerais.map(g=>({nome:g.nome,lb2:g.lb2,d:parseD(g.lb2)})).sort((a,b)=>a.d-b.d);
+ const min=new Date(2026,6,1),max=new Date(2028,6,1),y0=H/2;
+ const x=dt=>pL+(dt-min)/(max-min)*(W-pL-pR);
+ const ax='#283449',mut='#8893a9';
+ let s=`<svg viewBox="0 0 ${W} ${H}" width="100%" height="${H}" preserveAspectRatio="none" style="overflow:visible;font-family:Inter">`;
+ s+=`<line x1="${pL}" y1="${y0}" x2="${W-pR}" y2="${y0}" stroke="${ax}" stroke-width="2"/>`;
+ const MM=['jan','fev','mar','abr','mai','jun','jul','ago','set','out','nov','dez'];
+ for(let yr=2026;yr<=2028;yr++){for(const mo of [6,9,0,3]){const dt=new Date(yr,mo,1);if(dt<min||dt>max)continue;const xx=x(dt);s+=`<line x1="${xx}" y1="${y0-4}" x2="${xx}" y2="${y0+4}" stroke="${ax}"/><text x="${xx}" y="${y0+20}" fill="${mut}" font-size="9" font-weight="700" text-anchor="middle">${MM[mo]}/${String(yr).slice(2)}</text>`;}}
+ const hx=x(new Date());
+ s+=`<line x1="${hx}" y1="18" x2="${hx}" y2="${H-24}" stroke="${mut}" stroke-width="1.5" stroke-dasharray="4 4"/><text x="${hx}" y="13" fill="${mut}" font-size="9" font-weight="800" text-anchor="middle">HOJE</text>`;
+ ms.forEach((m,i)=>{const xx=x(m.d);const st=mStatus(0,m.lb2);const up=i%2===0;
+   const stem=up?y0-16:y0+16, dateY=up?y0-22:y0+28, nameY=up?y0-36:y0+42;
+   s+=`<line x1="${xx}" y1="${y0}" x2="${xx}" y2="${stem}" stroke="${st.c}" stroke-width="1.5"/>`;
+   s+=`<path d="M ${xx} ${y0-6} L ${xx+6} ${y0} L ${xx} ${y0+6} L ${xx-6} ${y0} Z" fill="${st.c}" stroke="#070a12" stroke-width="1.5"/>`;
+   s+=`<text x="${xx}" y="${dateY}" fill="#fff" font-size="9.5" font-weight="800" text-anchor="middle">${fmtD(m.lb2).slice(0,5)}</text>`;
+   s+=`<text x="${xx}" y="${nameY}" fill="${mut}" font-size="8" font-weight="700" text-anchor="middle">${m.nome.length>16?m.nome.slice(0,15)+'…':m.nome}</text>`;});
+ s+='</svg>';host.innerHTML=s;
 }
 
 /* ---- PCP ---- */
@@ -641,6 +750,7 @@ function drawCurve(host,h){
 function bind(){
  if(VIEW==='painel')drawCurve($('#curve-host'),230);
  if(VIEW==='cronograma')drawCurve($('#curve-host2'),300);
+ if(VIEW==='marcos')drawMarcoTL($('#mtl'));
  if(VIEW==='pcp')document.querySelectorAll('[data-pcp]').forEach(c=>c.onclick=()=>pcpDetail(c.dataset.pcp));
  if(VIEW==='proj')document.querySelectorAll('[data-proj]').forEach(c=>c.onclick=()=>openProj(+c.dataset.proj));
  if(VIEW==='refeitorio'&&canEdit('apont'))document.querySelectorAll('#main [data-ap]').forEach(tr=>tr.onclick=()=>{const[pk,aid]=tr.dataset.ap.split('|');apState={pk,aid};go('apont');});
@@ -691,7 +801,7 @@ $('#lg-pin').addEventListener('keydown',e=>{if(e.key==='Enter')$('#lg-enter').cl
 /* relógio */
 const DIAS=['Domingo','Segunda','Terça','Quarta','Quinta','Sexta','Sábado'];const MES=['jan','fev','mar','abr','mai','jun','jul','ago','set','out','nov','dez'];
 setInterval(()=>{const d=new Date(),p=n=>String(n).padStart(2,'0');$('#clk').childNodes[0].nodeValue=`${p(d.getHours())}:${p(d.getMinutes())}:${p(d.getSeconds())}`;$('#clk-d').textContent=`${DIAS[d.getDay()]}, ${p(d.getDate())} ${MES[d.getMonth()]}`;},1000);
-addEventListener('resize',()=>{if(VIEW==='painel')drawCurve($('#curve-host'),230);if(VIEW==='cronograma')drawCurve($('#curve-host2'),300);});
+addEventListener('resize',()=>{if(VIEW==='painel')drawCurve($('#curve-host'),230);if(VIEW==='cronograma')drawCurve($('#curve-host2'),300);if(VIEW==='marcos')drawMarcoTL($('#mtl'));});
 
 /* carrega curva */
 fetch('curva_s49.json').then(r=>r.json()).then(d=>{CURVA=d;if(CUR&&(VIEW==='painel'||VIEW==='cronograma'))render();}).catch(()=>{});
