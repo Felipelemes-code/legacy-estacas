@@ -11,13 +11,15 @@ create table if not exists public.apont_219 (
   frente       text,                       -- nome do PCP/frente
   atividade_id text,
   atividade    text,
-  enc          text,                       -- encarregado
-  equipe       int,                        -- nº de pessoas
+  enc          text,                       -- encarregado (do roster)
+  equipe       jsonb default '[]'::jsonb,  -- nomes da equipe selecionada
+  equipe_n     int,                        -- nº de pessoas na equipe
   qtd          numeric,                    -- quantidade executada
   un           text,                       -- unidade
   equips       jsonb default '[]'::jsonb,  -- equipamentos [{t,h}]
   clima        jsonb default '{}'::jsonb,  -- {manha,tarde,noite:{cond,imp}}
   imp          text,                       -- impactos do dia
+  obs          text,                       -- observação geral
   app_user     text,                       -- quem lançou
   created_at   timestamptz default now()
 );

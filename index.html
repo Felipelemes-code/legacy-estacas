@@ -181,6 +181,48 @@ tr.clk{cursor:pointer}tr.clk:hover td{background:#141b28}
 .lp-d{font:700 10.5px Inter;color:var(--mut);text-align:right;max-width:52%}
 .mconf{margin-top:12px;background:rgba(40,198,230,.08);border:1px solid rgba(40,198,230,.3);border-radius:10px;padding:10px 12px;font:600 11.5px Inter;color:#bfeaf3;line-height:1.5}
 
+/* tempo (cabeçalho) */
+.wx{display:flex;align-items:center;gap:7px;background:var(--panel2);border:1px solid var(--line2);border-radius:30px;padding:4px 12px;font:800 13px Inter;color:var(--ink);white-space:nowrap}
+.wx small{font:700 10px Inter;color:var(--mut)}
+/* seletor de equipe */
+.teamsel{border:1px solid var(--line2);border-radius:11px;background:var(--panel2);padding:9px;margin-top:2px}
+.teamsearch{width:100%;border:1px solid var(--line2);border-radius:8px;padding:8px 10px;font:600 13px Inter;color:var(--ink);background:var(--bg);margin-bottom:8px}
+.teamlist{max-height:190px;overflow:auto;display:flex;flex-direction:column;gap:3px}
+.teamrow{display:flex;align-items:center;gap:9px;padding:6px 8px;border-radius:7px;cursor:pointer;font:600 12px Inter;color:var(--ink)}
+.teamrow:hover{background:var(--panel)}
+.teamrow.sel{background:rgba(46,49,146,.16)}
+.teamrow input{width:15px;height:15px;accent-color:var(--navy-br)}
+.teamrow .fn{font:700 10.5px Inter;color:var(--mut);margin-left:auto}
+.teamchips{display:flex;flex-wrap:wrap;gap:5px;margin-top:8px}
+.chipx{display:inline-flex;align-items:center;gap:5px;background:rgba(46,49,146,.2);border:1px solid rgba(91,107,255,.35);color:#cdd4ff;font:800 10.5px Inter;padding:3px 7px;border-radius:14px}
+html[data-theme="light"] .chipx{color:#2e3192;background:#e6e8ff;border-color:#c4caff}
+.chipx b{cursor:pointer;color:var(--mut)}.chipx b:hover{color:var(--bad)}
+.perhint{font:700 9px Inter;color:var(--mut);margin-left:6px;letter-spacing:0;text-transform:none}
+.qtd-prev{font:700 10px Inter;color:var(--cyan);margin-top:4px}
+
+/* Gantt lookahead 3 semanas */
+.g3-head,.g3-row{display:grid;grid-template-columns:210px 1fr;align-items:center}
+.g3-grp{font:800 10px Inter;letter-spacing:.07em;text-transform:uppercase;color:var(--navy-br);padding:10px 0 4px;border-bottom:1px solid var(--line);margin-top:4px}
+.g3-lbl{font:600 11px Inter;color:var(--ink);padding-right:10px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.g3-head .g3-lbl{font-weight:800;color:var(--mut)}
+.g3-track{position:relative;height:28px;background:linear-gradient(90deg,var(--panel2) 0,var(--panel2) 100%);border-radius:5px;overflow:hidden}
+.g3-row .g3-track{margin:2px 0}
+.g3-wsep{position:absolute;top:0;bottom:0;width:1px;background:var(--line2);opacity:.6}
+.g3-wlb{position:absolute;top:2px;font:800 8.5px Inter;color:var(--mut)}
+.g3-lb2{position:absolute;top:3px;height:5px;background:#8f9cff;border-radius:3px;min-width:2px}
+.g3-exe{position:absolute;top:10px;height:6px;background:var(--ok);border-radius:3px;min-width:1px;z-index:2}
+.g3-ten{position:absolute;top:18px;height:6px;background:transparent;border:1.4px dashed var(--cyan);border-radius:3px;box-sizing:border-box;min-width:2px}
+.g3-fin{position:absolute;top:17px;font:800 8.5px Inter;white-space:nowrap;transform:translateX(3px)}
+.g3-flag{position:absolute;left:2px;top:3px;font:800 8.5px Inter;color:var(--bad)}
+.g3-hoje{position:absolute;top:0;bottom:0;width:0;border-left:1.6px dashed var(--orange);z-index:3}
+.g3-body{max-height:540px;overflow:auto;padding-right:4px}
+.g3-leg{display:flex;flex-wrap:wrap;gap:16px;margin-top:12px;font:700 11px Inter;color:var(--mut)}
+.g3-leg span{display:inline-flex;align-items:center;gap:6px}
+.g3-leg i{width:20px;height:0;display:inline-block}
+.g3-leg i.l1{height:5px;background:#8f9cff;border-radius:3px}
+.g3-leg i.l2{height:6px;background:var(--ok);border-radius:3px}
+.g3-leg i.l3{height:6px;border:1.4px dashed var(--cyan);border-radius:3px}
+
 /* curve */
 .curvewrap{overflow-x:auto}
 .leg-s{display:flex;gap:16px;flex-wrap:wrap;font:700 11.5px Inter;color:var(--mut);margin-top:10px}
@@ -262,6 +304,7 @@ html[data-theme="light"] .xlog{color:var(--mut)}
     <div class="ob">OBRA 219 · LEGACY</div>
     <div class="nav" id="nav"></div>
     <div class="sp"></div>
+    <div class="wx" id="wx" title="Previsão do tempo — Araras/SP"><small>tempo…</small></div>
     <div class="clock mono" id="clk">--:--:--<small id="clk-d">—</small></div>
     <div class="uchip"><span class="nm" id="u-nm"></span><span class="pf" id="u-pf"></span><span class="av" id="u-av"></span></div>
     <button class="thbtn" id="u-theme" title="Alternar tema claro/escuro">☀</button>
@@ -455,8 +498,8 @@ let AP=loadLocal();                          /* cache em memória */
 function loadLocal(){try{return JSON.parse(localStorage.getItem(APKEY))||[]}catch(e){return[]}}
 function saveLocal(){try{localStorage.setItem(APKEY,JSON.stringify(AP))}catch(e){}}
 const loadAp=()=>AP;                          /* síncrono p/ render */
-function mapRow(r){return{id:r.id,ts:r.ts,data:r.data,frente:r.frente,atividadeId:r.atividade_id,atividade:r.atividade,enc:r.enc,equipe:r.equipe,qtd:r.qtd,un:r.un,equips:r.equips||[],clima:r.clima||{},imp:r.imp,user:r.app_user};}
-function rowOf(rec){return{id:rec.id,ts:rec.ts,data:rec.data,frente:rec.frente,atividade_id:rec.atividadeId||'',atividade:rec.atividade||'',enc:rec.enc||'',equipe:rec.equipe||0,qtd:rec.qtd||0,un:rec.un||'',equips:rec.equips||[],clima:rec.clima||{},imp:rec.imp||'',app_user:rec.user||''};}
+function mapRow(r){const eq=Array.isArray(r.equipe)?r.equipe:[];return{id:r.id,ts:r.ts,data:r.data,frente:r.frente,atividadeId:r.atividade_id,atividade:r.atividade,enc:r.enc,equipe:eq,equipeN:r.equipe_n!=null?r.equipe_n:eq.length,qtd:r.qtd,un:r.un,equips:r.equips||[],clima:r.clima||{},imp:r.imp,obs:r.obs||'',user:r.app_user};}
+function rowOf(rec){const eq=Array.isArray(rec.equipe)?rec.equipe:[];return{id:rec.id,ts:rec.ts,data:rec.data,frente:rec.frente,atividade_id:rec.atividadeId||'',atividade:rec.atividade||'',enc:rec.enc||'',equipe:eq,equipe_n:rec.equipeN!=null?rec.equipeN:eq.length,qtd:rec.qtd||0,un:rec.un||'',equips:rec.equips||[],clima:rec.clima||{},imp:rec.imp||'',obs:rec.obs||'',app_user:rec.user||''};}
 let SYNC='';
 function setSync(s){SYNC=s;const e=$('#sync');if(e){e.textContent=s;e.style.color=s.indexOf('⚠')>=0?'var(--bad)':s.indexOf('⟳')>=0?'var(--warn)':'var(--ok)';}}
 async function fetchAp(){
@@ -478,7 +521,36 @@ async function pushAp(rec){
  if(!r.ok)throw new Error(await r.text());
 }
 let apTimer=null;
-function startApSync(){fetchAp().then(()=>{if(CUR&&(VIEW==='apont'||VIEW==='painel'))render();});if(apTimer)clearInterval(apTimer);apTimer=setInterval(()=>fetchAp().then(()=>{if(CUR&&VIEW==='apont')render();}),10000);}
+/* atualiza só a lista + indicador (não re-renderiza o formulário, p/ não apagar o que está sendo digitado) */
+function refreshApList(){const list=loadAp().slice().reverse().slice(0,20);const el=$('#ap-list');if(el)el.innerHTML=list.length?list.map(apItem).join(''):'<p style="font:600 12px Inter;color:var(--mut2)">Nenhum apontamento ainda.</p>';const s=$('#sync');if(s)s.textContent=SYNC||'●';}
+function startApSync(){fetchAp().then(()=>{if(!CUR)return;if(VIEW==='painel')render();else if(VIEW==='apont')refreshApList();});if(apTimer)clearInterval(apTimer);apTimer=setInterval(()=>fetchAp().then(()=>{if(!CUR)return;if(VIEW==='apont')refreshApList();else if(VIEW==='painel')render();}),10000);}
+
+/* ===================== ROSTER / EQUIPE / EQUIPAMENTOS / TEMPO ===================== */
+let ROSTER=[];let apTeam=[];                 /* equipe selecionada no apontamento */
+const ENC_RX=/encarreg|mestre|supervisor de obra|supervisor de produ/i;
+const encList=()=>ROSTER.filter(p=>ENC_RX.test(p.f)).sort((a,b)=>a.n<b.n?-1:1);
+const equipeList=()=>ROSTER.filter(p=>p.mo==='MOD').sort((a,b)=>a.n<b.n?-1:1);
+fetch('roster.json').then(r=>r.json()).then(d=>{ROSTER=d;if(CUR&&VIEW==='apont'&&!document.querySelector('#ap-teamlist .teamrow'))render();}).catch(()=>{});
+/* equipamentos reutilizáveis (acumula) */
+const EQKEY='equip219';
+const EQ_SEED=['Perfuratriz MC140','Perfuratriz Hélice Contínua','Caminhão betoneira','Bomba de concreto','Bomba lança','Retroescavadeira','Escavadeira','Munck','Guindaste','Caminhão Munck','Vibrador de imersão','Placa vibratória','Gerador','Compressor','Mini carregadeira (Bobcat)','Rompedor hidráulico','Guincho de coluna'];
+function eqList(){let a=[];try{a=JSON.parse(localStorage.getItem(EQKEY))||[];}catch(e){}return Array.from(new Set(EQ_SEED.concat(a))).sort();}
+function eqAdd(name){name=(name||'').trim();if(!name)return;let a=[];try{a=JSON.parse(localStorage.getItem(EQKEY))||[];}catch(e){}if(!EQ_SEED.includes(name)&&!a.includes(name)){a.push(name);try{localStorage.setItem(EQKEY,JSON.stringify(a));}catch(e){}}}
+/* previsão do tempo (Open-Meteo · Araras/SP) */
+let WX=null;
+function wxTxt(c){if(c===0)return['Bom','☀'];if(c<=2)return['Bom','🌤'];if(c<=3)return['Nublado','☁'];if(c<=48)return['Nublado','🌫'];if(c<=57)return['Chuva','🌦'];if(c<=67)return['Chuva','🌧'];if(c<=77)return['Chuva','🌨'];if(c<=81)return['Chuva','🌧'];if(c===82)return['Forte','⛈'];if(c>=95)return['Forte','⛈'];return['Nublado','☁'];}
+function renderWx(){const e=$('#wx');if(!e)return;if(WX){e.innerHTML=`<span style="font-size:15px">${WX.cur.ic}</span><span>${WX.cur.t}°</span><small>${WX.cur.txt} · Araras</small>`;}}
+function loadWx(){
+ fetch('https://api.open-meteo.com/v1/forecast?latitude=-22.36&longitude=-47.38&current=temperature_2m,weather_code&hourly=weather_code,precipitation_probability,temperature_2m&timezone=America%2FSao_Paulo&forecast_days=1')
+ .then(r=>r.json()).then(d=>{
+   const cur=d.current||{},h=d.hourly||{time:[]};const[ct,ci]=wxTxt(cur.weather_code||0);
+   const idxH=hr=>h.time.findIndex(t=>t.slice(11,13)===String(hr).padStart(2,'0'));
+   const per={};[['manha',9],['tarde',15],['noite',21]].forEach(x=>{const i=idxH(x[1]);if(i>=0){const[t,ic]=wxTxt(h.weather_code[i]);per[x[0]]={cond:t,ic,temp:Math.round(h.temperature_2m[i]),pp:h.precipitation_probability?h.precipitation_probability[i]:null};}});
+   WX={cur:{t:Math.round(cur.temperature_2m),txt:ct,ic:ci},per};renderWx();
+   /* só pré-preenche o clima se o formulário ainda não tem nada marcado (não apaga digitação) */
+   if(CUR&&VIEW==='apont'&&!document.querySelector('.seg button.on'))render();
+ }).catch(()=>{const e=$('#wx');if(e)e.innerHTML='<small>tempo indisp.</small>';});
+}
 
 /* ===================== MÓDULOS ===================== */
 const MODS=['painel','cronograma','marcos','pcp','apont','levant','efetivo','estacas','proj','refeitorio'];
@@ -550,6 +622,11 @@ function vCronograma(){
    <div class="kpi ${STATUS.desvio<0?'r':'g'}"><div class="v mono">${(STATUS.desvio>=0?'+':'')+STATUS.desvio}<small>%</small></div><div class="l">Desvio</div></div>
  </div>
  <div class="sec card pad">
+   <div class="lbl" style="margin-bottom:4px;display:flex;justify-content:space-between;align-items:center">Lookahead · próximas 3 semanas (S50–S52 · 08/12–28/12)<span class="r" style="font:700 11px Inter;color:var(--mut)">LB2 × executado × tendência</span></div>
+   <div id="gantt3w" style="min-height:120px;margin-top:8px">carregando lookahead…</div>
+   <div class="g3-leg"><span><i class="l1"></i>Planejado LB2 (o que precisa fazer)</span><span><i class="l2"></i>Executado</span><span><i class="l3"></i>Tendência de finalização</span><span style="color:var(--bad)">▲ atrasa vs LB2</span></div>
+ </div>
+ <div class="sec card pad">
    <div class="lbl" style="margin-bottom:12px">Curva S de avanço físico (peso por Hh · 146.329 Hh = 100%)</div>
    <div id="curve-host2" style="min-height:300px">carregando…</div>
    <div class="leg-s"><span><i style="background:#5b6bff"></i>Previsto LB2</span><span><i style="background:#2bd576"></i>Realizado</span><span><i style="background:#f6a723"></i>Tendência (= LB2, desvio ~0)</span><span><i style="background:#8893a9"></i>hoje ${STATUS.sem}</span></div>
@@ -558,6 +635,39 @@ function vCronograma(){
    <div class="lbl" style="margin-bottom:10px">Leitura</div>
    <p style="font:600 13px Inter;color:var(--mut);line-height:1.6">A obra está <b style="color:var(--ok)">no traço da LB2</b>: realizado ${STATUS.real}% = previsto ${STATUS.prev}% em ${STATUS.sem}, desvio ${STATUS.desvio}%. A tendência acompanha a LB2 até 100% em S96 (28/05/2028). Os PCPs do painel são o detalhamento de curto prazo dessa mesma linha — a aceleração da Extração (meta 18/12) está à frente da LB2, que só prevê essas etapas em jan–fev/27.</p>
  </div>`;
+}
+
+/* ---- Gantt lookahead 3 semanas ---- */
+let LOOK=null;
+function drawGantt3w(host){
+ if(!host)return;
+ if(!LOOK){host.innerHTML='<p style="font:600 12px Inter;color:var(--mut2)">carregando lookahead…</p>';return;}
+ const W0=new Date(LOOK.w0+'T00:00'),W1=new Date(LOOK.w1+'T23:59'),span=W1-W0;
+ const X=d=>d?((new Date(d+'T12:00')-W0)/span)*100:null;
+ const clip=v=>Math.max(0,Math.min(100,v));
+ const fmt=d=>{const p=d.split('-');return p[2]+'/'+p[1];};
+ const hojeX=clip(X(LOOK.gen||'2026-12-10'));
+ const sep=`<i class="g3-wsep" style="left:33.33%"></i><i class="g3-wsep" style="left:66.66%"></i><i class="g3-hoje" style="left:${hojeX}%"></i>`;
+ const wk=[['S50','08/12',0],['S51','15/12',33.33],['S52','22/12',66.66]];
+ const head=`<div class="g3-head"><div class="g3-lbl">atividade</div><div class="g3-track" style="background:transparent">${sep}${wk.map(w=>`<span class="g3-wlb" style="left:calc(${w[2]}% + 6px)">${w[0]} · ${w[1]}</span>`).join('')}<span class="g3-wlb" style="left:${clip(hojeX)}%;color:var(--orange);transform:translateX(-50%);top:14px">hoje</span></div></div>`;
+ let rows='',lastG=null;
+ LOOK.tasks.forEach(t=>{
+   if(t.g!==lastG){lastG=t.g;rows+=`<div class="g3-grp">${esc(t.g)}</div>`;}
+   const col=t.late?'var(--bad)':'var(--cyan)';
+   let lb2='';
+   if(t.bf&&new Date(t.bf)<W0){lb2=`<span class="g3-flag">LB2 ‹ ${fmt(t.bf)}</span>`;}
+   else if(t.bs&&t.bf){const l=clip(X(t.bs)),r=clip(X(t.bf));lb2=`<i class="g3-lb2" style="left:${l}%;width:${Math.max(1.5,r-l)}%"></i>`;}
+   let ten='',exe='',fin='';
+   if(t.s&&t.f){const l=clip(X(t.s)),r=clip(X(t.f));
+     ten=`<i class="g3-ten" style="left:${l}%;width:${Math.max(1.5,r-l)}%;border-color:${col}"></i>`;
+     if(t.pct>0)exe=`<i class="g3-exe" style="left:${l}%;width:${Math.max(1,(r-l)*t.pct/100)}%"></i>`;
+     const fx=X(t.f);
+     if(fx>100)fin=`<span class="g3-fin" style="right:2px;color:${col};transform:none">${fmt(t.f)}→</span>`;
+     else if(fx>=0)fin=`<span class="g3-fin" style="left:${clip(fx)}%;color:${col}">${fmt(t.f)}</span>`;
+   }
+   rows+=`<div class="g3-row"><div class="g3-lbl" title="${esc(t.n)}">${esc(t.n)}${t.late?' <b style="color:var(--bad)">▲</b>':''}</div><div class="g3-track">${sep}${lb2}${exe}${ten}${fin}</div></div>`;
+ });
+ host.innerHTML=head+`<div class="g3-body">${rows}</div>`;
 }
 
 /* ---- MARCOS ---- */
@@ -691,18 +801,25 @@ function vApont(){
      <div class="ap-grid">
        <div><label class="fld" style="margin:0"><span style="display:block;font:800 10.5px Inter;letter-spacing:.1em;text-transform:uppercase;color:var(--mut);margin-bottom:6px">Frente / PCP</span><select class="inp" id="ap-pcp" ${ro?'disabled':''}>${pcpOpts}</select></label></div>
        <div><span style="display:block;font:800 10.5px Inter;letter-spacing:.1em;text-transform:uppercase;color:var(--mut);margin-bottom:6px">Atividade</span><select class="inp" id="ap-ativ" ${ro?'disabled':''}></select></div>
-       <div><span style="display:block;font:800 10.5px Inter;letter-spacing:.1em;text-transform:uppercase;color:var(--mut);margin-bottom:6px">Encarregado</span><input class="inp" id="ap-enc" placeholder="Nome do encarregado" ${ro?'disabled':''}></div>
-       <div><span style="display:block;font:800 10.5px Inter;letter-spacing:.1em;text-transform:uppercase;color:var(--mut);margin-bottom:6px">Equipe (nº pessoas)</span><input class="inp" id="ap-eq" type="number" min="0" placeholder="0" ${ro?'disabled':''}></div>
-       <div><span style="display:block;font:800 10.5px Inter;letter-spacing:.1em;text-transform:uppercase;color:var(--mut);margin-bottom:6px">Quantidade executada</span><input class="inp" id="ap-qtd" type="number" step="0.01" placeholder="0" ${ro?'disabled':''}></div>
+       <div><span style="display:block;font:800 10.5px Inter;letter-spacing:.1em;text-transform:uppercase;color:var(--mut);margin-bottom:6px">Encarregado</span><select class="inp" id="ap-enc" ${ro?'disabled':''}><option value="">— selecione —</option>${encList().map(p=>`<option value="${p.n}">${p.n} · ${p.f}</option>`).join('')}<option value="__outro">Outro…</option></select></div>
+       <div><span style="display:block;font:800 10.5px Inter;letter-spacing:.1em;text-transform:uppercase;color:var(--mut);margin-bottom:6px">Quantidade executada</span><input class="inp" id="ap-qtd" type="number" step="0.01" placeholder="0" ${ro?'disabled':''}><div class="qtd-prev" id="ap-prev"></div></div>
+       <div class="ap-full"><span style="display:block;font:800 10.5px Inter;letter-spacing:.1em;text-transform:uppercase;color:var(--mut);margin-bottom:6px">Equipe — selecione os participantes <span id="ap-eqn" style="color:var(--navy-br)"></span></span>
+         <div class="teamsel">
+           <input class="teamsearch" id="ap-teamq" placeholder="buscar nome ou função…" ${ro?'disabled':''}>
+           <div class="teamlist" id="ap-teamlist"></div>
+           <div class="teamchips" id="ap-teamchips"></div>
+         </div>
+       </div>
        <div><span style="display:block;font:800 10.5px Inter;letter-spacing:.1em;text-transform:uppercase;color:var(--mut);margin-bottom:6px">Unidade</span><input class="inp" id="ap-un" placeholder="m³, kg, un…" ${ro?'disabled':''}></div>
        <div class="ap-full"><span style="display:block;font:800 10.5px Inter;letter-spacing:.1em;text-transform:uppercase;color:var(--mut);margin-bottom:6px">Equipamentos utilizados</span><div id="ap-eqp"></div><button class="btn btn-g" id="ap-addeq" style="padding:7px 12px;font-size:11px" ${ro?'disabled':''}>+ equipamento</button></div>
        <div class="ap-full"><span style="display:block;font:800 10.5px Inter;letter-spacing:.1em;text-transform:uppercase;color:var(--mut);margin-bottom:6px">Impactos sofridos no dia</span><textarea class="inp" id="ap-imp" placeholder="Restrições, interferências, paradas, falta de material, retrabalho…" ${ro?'disabled':''}></textarea></div>
-       <div class="ap-full"><span style="display:block;font:800 10.5px Inter;letter-spacing:.1em;text-transform:uppercase;color:var(--mut);margin-bottom:8px">Condições climáticas — impactou a atividade?</span>
-         <div class="clima">${['manha','tarde','noite'].map(t=>`
-           <div class="cbox"><h4>${t==='manha'?'Manhã':t==='noite'?'Noite':'Tarde'}</h4>
-             <div class="seg" data-clima="${t}">${['Bom','Nublado','Chuva','Forte'].map(c=>`<button data-c="${c}" ${ro?'disabled':''}>${c}</button>`).join('')}</div>
+       <div class="ap-full"><span style="display:block;font:800 10.5px Inter;letter-spacing:.1em;text-transform:uppercase;color:var(--mut);margin-bottom:6px">Observação</span><textarea class="inp" id="ap-obs" placeholder="Observações gerais do dia (opcional)" ${ro?'disabled':''}></textarea></div>
+       <div class="ap-full"><span style="display:block;font:800 10.5px Inter;letter-spacing:.1em;text-transform:uppercase;color:var(--mut);margin-bottom:8px">Condições climáticas por horário — impactou a atividade?${WX?' <span style="color:var(--cyan);text-transform:none;letter-spacing:0">· pré-preenchido pela previsão de hoje</span>':''}</span>
+         <div class="clima">${[['manha','Manhã','06–12h'],['tarde','Tarde','12–18h'],['noite','Noite','18–22h']].map(([t,lb,hr])=>{const w=WX&&WX.per?WX.per[t]:null;const pre=w?w.cond:'';return `
+           <div class="cbox"><h4>${lb}<span class="perhint">${hr}${w?` · ${w.ic} ${w.temp}°${w.pp!=null?` · ${w.pp}%`:''}`:''}</span></h4>
+             <div class="seg" data-clima="${t}">${['Bom','Nublado','Chuva','Forte'].map(c=>`<button data-c="${c}" class="${c===pre?'on':''}" ${ro?'disabled':''}>${c}</button>`).join('')}</div>
              <div class="toggle" data-cimp="${t}"><button class="nao" data-i="nao" ${ro?'disabled':''}>Não impactou</button><button class="sim" data-i="sim" ${ro?'disabled':''}>Impactou</button></div>
-           </div>`).join('')}</div>
+           </div>`;}).join('')}</div>
        </div>
      </div>
      <div style="margin-top:16px;display:flex;gap:10px"><button class="btn btn-o" id="ap-save" ${ro?'disabled':''}>Salvar apontamento</button><span id="ap-msg" style="align-self:center;font:700 12px Inter;color:var(--ok)"></span></div>
@@ -715,7 +832,7 @@ function vApont(){
 }
 function apItem(a){const cl=a.clima||{};const imp=['manha','tarde','noite'].filter(t=>cl[t]&&cl[t].imp==='sim').length;
  return `<div class="ap-item"><div class="h"><span class="a">${esc(a.atividade||'')}</span><span class="d">${a.data}</span></div>
-  <div class="m"><span>${esc(a.frente||'')}</span>${a.enc?`<span>enc. <b>${esc(a.enc)}</b></span>`:''}${a.equipe?`<span><b>${a.equipe}</b> pessoas</span>`:''}${a.qtd?`<span>exec. <b>${fmt(a.qtd)} ${esc(a.un||'')}</b></span>`:''}${imp?`<span style="color:var(--bad)">⛆ clima impactou ${imp}×</span>`:''}</div>
+  <div class="m"><span>${esc(a.frente||'')}</span>${a.enc?`<span>enc. <b>${esc(a.enc)}</b></span>`:''}${(()=>{const eq=Array.isArray(a.equipe)?a.equipe:[];const n=eq.length||a.equipeN||(typeof a.equipe==='number'?a.equipe:0);return n?`<span title="${esc(eq.join(', '))}"><b>${n}</b> na equipe</span>`:'';})()}${a.qtd?`<span>exec. <b>${fmt(a.qtd)} ${esc(a.un||'')}</b></span>`:''}${imp?`<span style="color:var(--bad)">⛆ clima impactou ${imp}×</span>`:''}</div>
   ${a.imp?`<div class="m" style="color:var(--mut2)">${esc(a.imp)}</div>`:''}</div>`;
 }
 
@@ -816,7 +933,7 @@ function drawCurve(host,h){
 /* ===================== BINDINGS ===================== */
 function bind(){
  if(VIEW==='painel')drawCurve($('#curve-host'),230);
- if(VIEW==='cronograma')drawCurve($('#curve-host2'),300);
+ if(VIEW==='cronograma'){drawCurve($('#curve-host2'),300);drawGantt3w($('#gantt3w'));}
  if(VIEW==='marcos'){drawMarcoTL($('#mtl'));if($('#mprint'))$('#mprint').onclick=printMarcos;}
  if(VIEW==='pcp')document.querySelectorAll('[data-pcp]').forEach(c=>c.onclick=()=>pcpDetail(c.dataset.pcp));
  if(VIEW==='proj')document.querySelectorAll('[data-proj]').forEach(c=>c.onclick=()=>openProj(+c.dataset.proj));
@@ -826,13 +943,22 @@ function bind(){
 function bindApont(){
  const ro=!canEdit('apont');
  const pcpSel=$('#ap-pcp'),ativSel=$('#ap-ativ');
- const fillAtiv=()=>{const p=PCPS.find(x=>x.k===pcpSel.value);const opts=[];p.grupos.forEach(g=>g.a.forEach(a=>opts.push(`<option value="${a.id}">${a.n}</option>`)));ativSel.innerHTML=opts.join('');};
+ const setPrev=()=>{const p=PCPS.find(x=>x.k===pcpSel.value);const a=p&&p.grupos.flatMap(g=>g.a).find(x=>x.id===ativSel.value);const pv=$('#ap-prev'),q=$('#ap-qtd');if(a){const tot=a.tot||0,ex=a.ex||0,saldo=Math.max(0,tot-ex),dia=a.dur?Math.round(tot/a.dur):0;if(q)q.placeholder='prev. saldo '+saldo.toLocaleString('pt-BR');if($('#ap-un')&&!$('#ap-un').value)$('#ap-un').value=a.un||'';if(pv)pv.innerHTML=`previsto total <b>${tot.toLocaleString('pt-BR')} ${a.un||''}</b> · já executado ${ex.toLocaleString('pt-BR')} · saldo <b>${saldo.toLocaleString('pt-BR')}</b> · ritmo ~${dia}/dia`;}else if(pv)pv.innerHTML='';};
+ const fillAtiv=()=>{const p=PCPS.find(x=>x.k===pcpSel.value);const opts=[];p.grupos.forEach(g=>g.a.forEach(a=>opts.push(`<option value="${a.id}">${a.n}</option>`)));ativSel.innerHTML=opts.join('');setPrev();};
  if(apState){pcpSel.value=apState.pk;}
  fillAtiv();
- if(apState&&apState.aid){ativSel.value=apState.aid;const p=PCPS.find(x=>x.k===apState.pk);const a=p&&p.grupos.flatMap(g=>g.a).find(x=>x.id===apState.aid);if(a)$('#ap-un').value=a.un;}
- pcpSel.onchange=()=>{fillAtiv();};
- // equipamentos
- const eqp=$('#ap-eqp');const addEq=()=>{const d=document.createElement('div');d.className='eqrow';d.innerHTML=`<input class="inp" placeholder="Equipamento (ex. Perfuratriz MC140)" ${ro?'disabled':''}><input class="inp" style="max-width:120px" placeholder="horas/qtd" ${ro?'disabled':''}>`;eqp.appendChild(d);};
+ if(apState&&apState.aid){ativSel.value=apState.aid;setPrev();}
+ pcpSel.onchange=fillAtiv;ativSel.onchange=setPrev;
+ // encarregado (opção "Outro")
+ const encSel=$('#ap-enc');if(encSel)encSel.onchange=()=>{if(encSel.value==='__outro'){const nm=(prompt('Nome do encarregado:')||'').trim();if(nm){const o=document.createElement('option');o.value=nm;o.textContent=nm;encSel.insertBefore(o,encSel.lastChild);encSel.value=nm;}else encSel.value='';}};
+ // equipe (multi-seleção do efetivo)
+ apTeam=[];const tlist=$('#ap-teamlist'),tq=$('#ap-teamq'),tch=$('#ap-teamchips'),tn=$('#ap-eqn');const roster=equipeList();
+ const drawChips=()=>{if(tn)tn.textContent=apTeam.length?`· ${apTeam.length} selecionados`:'';if(tch){tch.innerHTML=apTeam.map(n=>`<span class="chipx">${n.split(' ').slice(0,2).join(' ')}<b data-n="${n}">✕</b></span>`).join('');tch.querySelectorAll('b').forEach(b=>b.onclick=()=>{apTeam=apTeam.filter(x=>x!==b.dataset.n);drawRows();drawChips();});}};
+ const drawRows=()=>{if(!tlist)return;const q=(tq?tq.value:'').toLowerCase();const f=roster.filter(p=>!q||p.n.toLowerCase().includes(q)||p.f.toLowerCase().includes(q)).slice(0,150);tlist.innerHTML=f.map(p=>`<label class="teamrow ${apTeam.includes(p.n)?'sel':''}"><input type="checkbox" ${apTeam.includes(p.n)?'checked':''} data-n="${p.n}" ${ro?'disabled':''}><span>${p.n}</span><span class="fn">${p.f}${p.t?' · '+p.e:''}</span></label>`).join('')||'<p style="font:600 11px Inter;color:var(--mut2);padding:8px">nenhum nome encontrado</p>';tlist.querySelectorAll('input').forEach(c=>c.onchange=()=>{const n=c.dataset.n;if(c.checked){if(!apTeam.includes(n))apTeam.push(n);}else apTeam=apTeam.filter(x=>x!==n);c.closest('.teamrow').classList.toggle('sel',c.checked);drawChips();});};
+ if(tq)tq.oninput=drawRows;drawRows();drawChips();
+ // equipamentos (com lista reutilizável)
+ const eqp=$('#ap-eqp');if(!$('#eqdl')){const dl=document.createElement('datalist');dl.id='eqdl';dl.innerHTML=eqList().map(e=>`<option value="${e}">`).join('');document.body.appendChild(dl);}
+ const addEq=()=>{const d=document.createElement('div');d.className='eqrow';d.innerHTML=`<input class="inp" list="eqdl" placeholder="Equipamento (digite ou escolha)" ${ro?'disabled':''}><input class="inp" style="max-width:120px" placeholder="horas/qtd" ${ro?'disabled':''}>`;eqp.appendChild(d);};
  if($('#ap-addeq'))$('#ap-addeq').onclick=addEq;addEq();
  // clima segments
  document.querySelectorAll('.seg').forEach(seg=>seg.querySelectorAll('button').forEach(b=>b.onclick=()=>{seg.querySelectorAll('button').forEach(x=>x.classList.remove('on'));b.classList.add('on');}));
@@ -842,8 +968,10 @@ function bindApont(){
    const p=PCPS.find(x=>x.k===pcpSel.value);const a=p.grupos.flatMap(g=>g.a).find(x=>x.id===ativSel.value);
    const clima={};['manha','tarde','noite'].forEach(t=>{const cs=document.querySelector(`.seg[data-clima="${t}"] button.on`);const is=document.querySelector(`.toggle[data-cimp="${t}"] button.on`);clima[t]={cond:cs?cs.dataset.c:'',imp:is?is.dataset.i:''};});
    const equips=[...eqp.querySelectorAll('.eqrow')].map(r=>{const i=r.querySelectorAll('input');return i[0].value?{t:i[0].value,h:i[1].value}:null;}).filter(Boolean);
+   equips.forEach(e=>eqAdd(e.t));
+   const encV=encSel&&encSel.value!=='__outro'?encSel.value:'';
    const now=Date.now();
-   const rec={id:now,data:new Date().toLocaleDateString('pt-BR'),ts:now,frente:p.nome,atividadeId:a?a.id:'',atividade:a?a.n:'',enc:$('#ap-enc').value,equipe:+$('#ap-eq').value||0,qtd:+$('#ap-qtd').value||0,un:$('#ap-un').value,equips,imp:$('#ap-imp').value,clima,user:CUR.nome};
+   const rec={id:now,data:new Date().toLocaleDateString('pt-BR'),ts:now,frente:p.nome,atividadeId:a?a.id:'',atividade:a?a.n:'',enc:encV,equipe:apTeam.slice(),equipeN:apTeam.length,qtd:+$('#ap-qtd').value||0,un:$('#ap-un').value,equips,imp:$('#ap-imp').value,obs:$('#ap-obs')?$('#ap-obs').value:'',clima,user:CUR.nome};
    AP.push(rec);saveLocal();
    $('#ap-msg').textContent='⟳ salvando…';
    try{await pushAp(rec);$('#ap-msg').textContent='✓ salvo na nuvem';setSync('● nuvem ok');}
@@ -884,10 +1012,13 @@ $('#lg-pin').addEventListener('keydown',e=>{if(e.key==='Enter')$('#lg-enter').cl
 /* relógio */
 const DIAS=['Domingo','Segunda','Terça','Quarta','Quinta','Sexta','Sábado'];const MES=['jan','fev','mar','abr','mai','jun','jul','ago','set','out','nov','dez'];
 setInterval(()=>{const d=new Date(),p=n=>String(n).padStart(2,'0');$('#clk').childNodes[0].nodeValue=`${p(d.getHours())}:${p(d.getMinutes())}:${p(d.getSeconds())}`;$('#clk-d').textContent=`${DIAS[d.getDay()]}, ${p(d.getDate())} ${MES[d.getMonth()]}`;},1000);
-addEventListener('resize',()=>{if(VIEW==='painel')drawCurve($('#curve-host'),230);if(VIEW==='cronograma')drawCurve($('#curve-host2'),300);if(VIEW==='marcos')drawMarcoTL($('#mtl'));});
+addEventListener('resize',()=>{if(VIEW==='painel')drawCurve($('#curve-host'),230);if(VIEW==='cronograma'){drawCurve($('#curve-host2'),300);drawGantt3w($('#gantt3w'));}if(VIEW==='marcos')drawMarcoTL($('#mtl'));});
 
 /* carrega curva */
 fetch('curva_s49.json').then(r=>r.json()).then(d=>{CURVA=d;if(CUR&&(VIEW==='painel'||VIEW==='cronograma'))render();}).catch(()=>{});
+fetch('gantt_lb2.json').then(r=>r.json()).then(d=>{LOOK=d;if(CUR&&VIEW==='cronograma')drawGantt3w($('#gantt3w'));}).catch(()=>{});
+/* previsão do tempo */
+loadWx();setInterval(loadWx,1800000);
 </script>
 </body>
 </html>
