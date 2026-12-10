@@ -189,6 +189,55 @@ tr.clk{cursor:pointer}tr.clk:hover td{background:#141b28}
 .ftr{position:relative;z-index:1;text-align:center;padding:18px;color:var(--mut2);font:700 11px Inter;border-top:1px solid var(--line);margin-top:22px}
 @media(max-width:1040px){.grid2{grid-template-columns:1fr}.kstrip{grid-template-columns:repeat(3,1fr)}.frs{grid-template-columns:repeat(2,1fr)}.ap-grid{grid-template-columns:1fr}}
 @media(max-width:640px){.kstrip{grid-template-columns:repeat(2,1fr)}.frs{grid-template-columns:1fr}.topbar .ob{display:none}.clima{grid-template-columns:1fr}}
+
+/* ===================== TEMA CLARO (app todo) ===================== */
+html[data-theme="light"]{
+  --bg:#eef1f7;--panel:#ffffff;--panel2:#f6f8fc;--line:#dde3ee;--line2:#c6cfde;
+  --ink:#17202e;--mut:#5a6b85;--mut2:#8795ab;--shadow:0 10px 26px rgba(30,45,80,.12);
+}
+html[data-theme="light"] body::before{background:
+  radial-gradient(1200px 600px at 80% -10%,rgba(46,49,146,.05),transparent 60%),
+  radial-gradient(900px 500px at 0% 110%,rgba(248,147,29,.05),transparent 60%),
+  repeating-linear-gradient(135deg,rgba(20,30,60,.012) 0 2px,transparent 2px 26px)}
+html[data-theme="light"] .topbar{background:rgba(255,255,255,.9)}
+html[data-theme="light"] .clock,html[data-theme="light"] .uchip .nm,html[data-theme="light"] .fr .nm,
+html[data-theme="light"] .hrow .n,html[data-theme="light"] .mc-pred,html[data-theme="light"] .mc-date,
+html[data-theme="light"] .lprow b,html[data-theme="light"] .proj h3,html[data-theme="light"] .kpi .v{color:#17202e}
+html[data-theme="light"] .gring text{fill:#17202e}
+html[data-theme="light"] .kpi.b .v,html[data-theme="light"] tr.grp td{color:#3a46b5}
+html[data-theme="light"] .nav button:hover{background:#e9eef6}
+html[data-theme="light"] .uchip,html[data-theme="light"] .btn-g,html[data-theme="light"] .backbtn{background:#eef2f8}
+html[data-theme="light"] .inp,html[data-theme="light"] .seg button,html[data-theme="light"] .toggle button{background:#f3f6fb;color:#17202e}
+html[data-theme="light"] .chip.idle{background:#e9eef6}
+html[data-theme="light"] .chip.ok{background:#e6f7ee}html[data-theme="light"] .chip.warn{background:#fdf1d8}
+html[data-theme="light"] .chip.bad{background:#fde2e2}html[data-theme="light"] .chip.info{background:#e5f6fa}
+html[data-theme="light"] .mini,html[data-theme="light"] .pbar,html[data-theme="light"] .mc-bar{background:#e4eaf3}
+html[data-theme="light"] tr.grp td,html[data-theme="light"] .cbox,html[data-theme="light"] .ap-item,
+html[data-theme="light"] .lprow{background:#f1f5fb}
+html[data-theme="light"] tr.clk:hover td,html[data-theme="light"] .nav button:hover{background:#eef2f8}
+html[data-theme="light"] .xlog{color:var(--mut)}
+.thbtn{background:none;border:1px solid var(--line2);color:var(--mut);cursor:pointer;font-size:14px;width:30px;height:30px;border-radius:8px;transition:.15s}
+.thbtn:hover{color:var(--navy-br);border-color:var(--navy-br)}
+
+/* ===================== IMPRESSÃO A1 (Marcos) ===================== */
+.print-only{display:none}
+.mprint-btn{display:inline-flex;align-items:center;gap:7px;background:var(--navy);color:#fff;border:0;border-radius:8px;padding:8px 14px;font:800 12px Inter;cursor:pointer}
+.mprint-btn:hover{filter:brightness(1.1)}
+@media print{
+  @page{size:841mm 594mm;margin:9mm}  /* A1 paisagem */
+  html,body{background:#fff!important}
+  body::before{display:none!important}
+  .topbar,.ftr,#login,.mprint-btn,.mleg~*:not(.sec):not(.mhero){}
+  .topbar,.ftr{display:none!important}
+  .wrap{max-width:none!important;padding:0!important}
+  .sec{margin-top:12px!important}
+  .mcg{grid-template-columns:repeat(5,1fr)!important;gap:8px!important}
+  .mcard,.sec,.card,.mhero,tr{break-inside:avoid}
+  .mprint-btn{display:none!important}
+  .print-only{display:block!important}
+  #mtl svg{height:170px!important}
+  a[href]:after{content:""}
+}
 </style>
 </head>
 <body>
@@ -215,6 +264,7 @@ tr.clk{cursor:pointer}tr.clk:hover td{background:#141b28}
     <div class="sp"></div>
     <div class="clock mono" id="clk">--:--:--<small id="clk-d">—</small></div>
     <div class="uchip"><span class="nm" id="u-nm"></span><span class="pf" id="u-pf"></span><span class="av" id="u-av"></span></div>
+    <button class="thbtn" id="u-theme" title="Alternar tema claro/escuro">☀</button>
     <button class="xlog" id="u-out" title="Sair">⎋</button>
   </div>
   <div class="wrap" id="main"></div>
@@ -523,9 +573,10 @@ function marcoCard(catKey,m){
    <div class="mc-foot"><span>${m.pct}% exec. (plano)</span><span class="mono">LB ant. ${fmtD(m.base)}</span></div>
  </div>`;
 }
+function marcoSort(arr){return arr.slice().sort((a,b)=>a.lb2<b.lb2?-1:a.lb2>b.lb2?1:0);}
 function marcoSec(catKey){
- const c=CAT[catKey],arr=MARCOS[catKey];
- return `<div class="sec"><div class="ttl"><span class="lbl"><i style="display:inline-block;width:10px;height:10px;border-radius:3px;background:${c.cor};margin-right:7px;vertical-align:0"></i>${c.tag} · <span style="color:var(--mut);font-weight:700">${c.desc}</span></span><span class="r">${arr.length} marcos</span></div><div class="mcg">${arr.map(m=>marcoCard(catKey,m)).join('')}</div></div>`;
+ const c=CAT[catKey],arr=marcoSort(MARCOS[catKey]);
+ return `<div class="sec"><div class="ttl"><span class="lbl"><i style="display:inline-block;width:10px;height:10px;border-radius:3px;background:${c.cor};margin-right:7px;vertical-align:0"></i>${c.tag} · <span style="color:var(--mut);font-weight:700">${c.desc}</span></span><span class="r">${arr.length} marcos · ordem cronológica</span></div><div class="mcg">${arr.map(m=>marcoCard(catKey,m)).join('')}</div></div>`;
 }
 function vMarcos(){
  const tap=MARCOS.gerais.find(x=>/TAP/.test(x.nome))||MARCOS.gerais[MARCOS.gerais.length-1];
@@ -533,8 +584,11 @@ function vMarcos(){
  const done=all.filter(m=>m.pct>=100).length;
  const late=all.filter(m=>mStatus(m.pct,m.lb2).l==='ATRASADO').length;
  const near=all.filter(m=>{const l=mStatus(m.pct,m.lb2).l;return l==='≤30 DIAS'||l==='≤90 DIAS';}).length;
+ const prox=[].concat(MARCOS.fundacao.map(m=>Object.assign({cat:'fundacao'},m)),MARCOS.piso.map(m=>Object.assign({cat:'piso'},m)),MARCOS.pipe.map(m=>Object.assign({cat:'pipe'},m))).filter(m=>m.pct<100);
+ prox.sort((a,b)=>a.lb2<b.lb2?-1:a.lb2>b.lb2?1:0);
  return `
- <div class="ttl"><span class="lbl">Marcos da obra · Gestão à vista (Last Planner)</span><span class="r">datas da LB2 vigente · status ${STATUS.data}</span></div>
+ <div class="print-only" style="padding:4px 2px 10px;border-bottom:3px solid var(--navy);margin-bottom:12px"><div style="display:flex;justify-content:space-between;align-items:flex-end"><div><div style="font:900 22px Inter;color:#17202e">GESTÃO À VISTA · MARCOS DA OBRA — 219 LEGACY</div><div style="font:700 12px Inter;color:#5a6b85">Nestlé Araras/SP · Engeko · datas da LB2 vigente · ${new Date().toLocaleDateString('pt-BR')}</div></div><div style="font:800 11px Inter;color:#5a6b85;text-align:right">Concluído / No prazo · ≤90d · ≤30d · Atrasado vs LB2</div></div></div>
+ <div class="ttl"><span class="lbl">Marcos da obra · Gestão à vista (Last Planner)</span><span class="r" style="display:flex;align-items:center;gap:12px"><span>datas da LB2 vigente · status ${STATUS.data}</span><button class="mprint-btn" id="mprint" title="Imprimir painel em A1">🖨 Imprimir A1</button></span></div>
  <div class="mhero">
    <div class="mhero-l"><div class="mh-big mono">${daysTo(tap.lb2)}</div><div class="mh-lbl">dias para a<br>Conclusão Geral → TAP<br><b>${fmtD(tap.lb2)}</b></div></div>
    <div class="kstrip" style="flex:1;min-width:280px">
@@ -546,6 +600,7 @@ function vMarcos(){
  </div>
  <div class="mleg"><span><i style="background:#2bd576"></i>Concluído / no prazo</span><span><i style="background:#f6c343"></i>≤90 dias</span><span><i style="background:#F8931D"></i>≤30 dias</span><span><i style="background:#ff4d4d"></i>Atrasado vs LB2</span><span><i style="background:#8893a9"></i>hoje</span></div>
  <div class="sec card pad"><div class="ttl" style="margin-bottom:6px"><span class="lbl">Plano mestre · linha do tempo dos marcos</span><span class="r">finalizações / entregas contratuais (LB2)</span></div><div id="mtl" style="min-height:220px">carregando…</div></div>
+ <div class="sec"><div class="ttl"><span class="lbl">▶ Próximos marcos · pela LB2</span><span class="r">os ${Math.min(prox.length,8)} mais próximos, em ordem cronológica</span></div><div class="mcg">${prox.slice(0,8).map(m=>marcoCard(m.cat,m)).join('')}</div></div>
  ${marcoSec('fundacao')}
  ${marcoSec('piso')}
  ${marcoSec('pipe')}
@@ -683,7 +738,7 @@ function vEfetivo(){
    <div class="card pad">
      <div class="lbl" style="margin-bottom:13px">Indicadores de mobilização</div>
      ${bars.map(([t,p,s,c])=>`<div style="margin-bottom:13px"><div style="display:flex;justify-content:space-between;font:800 12.5px Inter;margin-bottom:6px"><span>${t}</span><span class="mono" style="color:${c}">${p}%</span></div><div class="pbar"><i style="width:${Math.min(p,100)}%;background:${c};box-shadow:0 0 8px ${c}66"></i></div><div style="font:700 10.5px Inter;color:var(--mut);margin-top:5px">${s}</div></div>`).join('')}
-     <div style="display:flex;gap:10px;margin-top:4px"><div style="flex:1;background:#0c121d;border:1px solid var(--line);border-radius:10px;padding:11px;text-align:center"><div class="mono" style="font:900 21px Inter;color:#fff">${EFE.mod}</div><div style="font:800 9px Inter;color:var(--mut);text-transform:uppercase;margin-top:3px">MOD · direta</div></div><div style="flex:1;background:#0c121d;border:1px solid var(--line);border-radius:10px;padding:11px;text-align:center"><div class="mono" style="font:900 21px Inter;color:#fff">${EFE.moi}</div><div style="font:800 9px Inter;color:var(--mut);text-transform:uppercase;margin-top:3px">MOI · indireta</div></div></div>
+     <div style="display:flex;gap:10px;margin-top:4px"><div style="flex:1;background:var(--panel2);border:1px solid var(--line);border-radius:10px;padding:11px;text-align:center"><div class="mono" style="font:900 21px Inter;color:var(--ink)">${EFE.mod}</div><div style="font:800 9px Inter;color:var(--mut);text-transform:uppercase;margin-top:3px">MOD · direta</div></div><div style="flex:1;background:var(--panel2);border:1px solid var(--line);border-radius:10px;padding:11px;text-align:center"><div class="mono" style="font:900 21px Inter;color:var(--ink)">${EFE.moi}</div><div style="font:800 9px Inter;color:var(--mut);text-transform:uppercase;margin-top:3px">MOI · indireta</div></div></div>
    </div>
  </div>`;
 }
@@ -750,7 +805,7 @@ function drawCurve(host,h){
 function bind(){
  if(VIEW==='painel')drawCurve($('#curve-host'),230);
  if(VIEW==='cronograma')drawCurve($('#curve-host2'),300);
- if(VIEW==='marcos')drawMarcoTL($('#mtl'));
+ if(VIEW==='marcos'){drawMarcoTL($('#mtl'));if($('#mprint'))$('#mprint').onclick=printMarcos;}
  if(VIEW==='pcp')document.querySelectorAll('[data-pcp]').forEach(c=>c.onclick=()=>pcpDetail(c.dataset.pcp));
  if(VIEW==='proj')document.querySelectorAll('[data-proj]').forEach(c=>c.onclick=()=>openProj(+c.dataset.proj));
  if(VIEW==='refeitorio'&&canEdit('apont'))document.querySelectorAll('#main [data-ap]').forEach(tr=>tr.onclick=()=>{const[pk,aid]=tr.dataset.ap.split('|');apState={pk,aid};go('apont');});
@@ -796,6 +851,22 @@ $('#lg-enter').onclick=()=>{
  startApSync();
 };
 $('#u-out').onclick=()=>{$('#app').classList.add('hide');$('#login').classList.remove('hide');CUR=null;};
+
+/* ===================== TEMA (claro/escuro · app todo) ===================== */
+function applyTheme(t){document.documentElement.setAttribute('data-theme',t);try{localStorage.setItem('tema219',t);}catch(e){}const b=$('#u-theme');if(b){b.textContent=t==='light'?'☾':'☀';b.title=t==='light'?'Mudar para escuro':'Mudar para claro';}if(CUR&&(VIEW==='painel'||VIEW==='cronograma'||VIEW==='marcos'))render();}
+(function(){let t='dark';try{t=localStorage.getItem('tema219')||'dark';}catch(e){}document.documentElement.setAttribute('data-theme',t);})();
+$('#u-theme').onclick=()=>applyTheme(document.documentElement.getAttribute('data-theme')==='light'?'dark':'light');
+$('#u-theme').textContent=(document.documentElement.getAttribute('data-theme')==='light')?'☾':'☀';
+
+/* ===================== IMPRESSÃO A1 DOS MARCOS ===================== */
+function printMarcos(){
+ const prev=document.documentElement.getAttribute('data-theme');
+ document.documentElement.setAttribute('data-theme','light');
+ if(VIEW==='marcos')render();
+ const restore=()=>{document.documentElement.setAttribute('data-theme',prev||'dark');if(VIEW==='marcos')render();window.removeEventListener('afterprint',restore);};
+ window.addEventListener('afterprint',restore);
+ setTimeout(()=>window.print(),300);
+}
 $('#lg-pin').addEventListener('keydown',e=>{if(e.key==='Enter')$('#lg-enter').click();});
 
 /* relógio */
