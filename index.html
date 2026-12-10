@@ -223,6 +223,16 @@ html[data-theme="light"] .chipx{color:#2e3192;background:#e6e8ff;border-color:#c
 .g3-leg i.l2{height:6px;background:var(--ok);border-radius:3px}
 .g3-leg i.l3{height:6px;border:1.4px dashed var(--cyan);border-radius:3px}
 
+/* NPS WhatsApp */
+.npsmodal{position:fixed;inset:0;background:rgba(3,6,12,.72);display:flex;align-items:center;justify-content:center;z-index:999;padding:20px}
+.npsbox{background:var(--panel);border:1px solid var(--line2);border-radius:14px;width:min(560px,96vw);max-height:88vh;display:flex;flex-direction:column;box-shadow:0 20px 60px rgba(0,0,0,.5);overflow:hidden}
+.npsh{display:flex;align-items:center;gap:10px;padding:14px 16px;border-bottom:1px solid var(--line)}
+.npsh b{font:800 14px Inter;color:var(--ink)}.npsh span{font:700 11px Inter;color:var(--mut)}
+.npsh .npsx{margin-left:auto;background:none;border:0;color:var(--mut);font-size:17px;cursor:pointer;line-height:1}
+.npsta{flex:1;min-height:300px;border:0;padding:14px 16px;font:600 12.5px/1.55 ui-monospace,Menlo,Consolas,monospace;color:var(--ink);background:var(--panel2);resize:none;white-space:pre-wrap;outline:none}
+.npsf{display:flex;gap:10px;padding:12px 16px;border-top:1px solid var(--line)}
+.npsf .btn{text-decoration:none;display:inline-flex;align-items:center;justify-content:center}
+
 /* curve */
 .curvewrap{overflow-x:auto}
 .leg-s{display:flex;gap:16px;flex-wrap:wrap;font:700 11.5px Inter;color:var(--mut);margin-top:10px}
@@ -825,7 +835,7 @@ function vApont(){
      <div style="margin-top:16px;display:flex;gap:10px"><button class="btn btn-o" id="ap-save" ${ro?'disabled':''}>Salvar apontamento</button><span id="ap-msg" style="align-self:center;font:700 12px Inter;color:var(--ok)"></span></div>
    </div>
    <div class="card pad">
-     <div class="lbl" style="margin-bottom:12px;display:flex;justify-content:space-between;align-items:center">Últimos apontamentos (${loadAp().length})<span id="sync" style="font:800 10px Inter;color:var(--ok)">${SYNC||'●'}</span></div>
+     <div class="lbl" style="margin-bottom:12px;display:flex;justify-content:space-between;align-items:center;gap:8px">Últimos apontamentos (${loadAp().length})<span style="margin-left:auto;display:flex;gap:8px;align-items:center"><button class="btn btn-g" id="ap-nps" style="padding:6px 11px;font-size:11px">📱 Gerar NPS (WhatsApp)</button><span id="sync" style="font:800 10px Inter;color:var(--ok)">${SYNC||'●'}</span></span></div>
      <div class="ap-list" id="ap-list">${list.length?list.map(apItem).join(''):'<p style="font:600 12px Inter;color:var(--mut2)">Nenhum apontamento ainda.</p>'}</div>
    </div>
  </div>`;
@@ -940,8 +950,47 @@ function bind(){
  if(VIEW==='refeitorio'&&canEdit('apont'))document.querySelectorAll('#main [data-ap]').forEach(tr=>tr.onclick=()=>{const[pk,aid]=tr.dataset.ap.split('|');apState={pk,aid};go('apont');});
  if(VIEW==='apont')bindApont();
 }
+/* NPS — boletim do dia em texto p/ WhatsApp */
+function npsText(dstr){
+ const all=loadAp();
+ const day=dstr||(all.length?all[all.length-1].data:new Date().toLocaleDateString('pt-BR'));
+ const items=all.filter(a=>a.data===day);
+ const byF={};items.forEach(a=>{(byF[a.frente]=byF[a.frente]||[]).push(a);});
+ let t=`*NPS · Obra 219 Legacy — ${day}*\n_Nota de Produção · ENGEKO_\n`;
+ if(!items.length){t+='\n(sem apontamentos lançados neste dia)';}
+ Object.keys(byF).forEach(f=>{
+   t+=`\n*${(f||'—').toUpperCase()}*\n`;
+   byF[f].forEach(a=>{
+     const eqn=Array.isArray(a.equipe)?a.equipe.length:(a.equipeN||(typeof a.equipe==='number'?a.equipe:0));
+     let l=`• ${a.atividade||'—'}`;
+     if(a.qtd)l+=` — ${a.qtd} ${a.un||''}`.trimEnd();
+     const bits=[];if(a.enc)bits.push('enc. '+a.enc.split(' ').slice(0,2).join(' '));if(eqn)bits.push(eqn+' pessoas');
+     if(bits.length)l+=` (${bits.join(' · ')})`;
+     t+=l+'\n';
+     if(a.equips&&a.equips.length)t+=`  🛠 ${a.equips.map(e=>e.t+(e.h?' ('+e.h+')':'')).join(', ')}\n`;
+     const cimp=['manha','tarde','noite'].filter(p=>a.clima&&a.clima[p]&&a.clima[p].imp==='sim');
+     if(cimp.length)t+=`  ⛆ clima impactou: ${cimp.join(', ')}\n`;
+     if(a.imp)t+=`  ⚠ ${a.imp}\n`;
+     if(a.obs)t+=`  📝 ${a.obs}\n`;
+   });
+ });
+ t+=`\n_Gerado pela Plataforma 219_`;
+ return {day,text:t,n:items.length};
+}
+function openNPS(){
+ const r=npsText();
+ const wrap=document.createElement('div');wrap.className='npsmodal';
+ wrap.innerHTML=`<div class="npsbox"><div class="npsh"><b>NPS para WhatsApp</b><span>${r.day} · ${r.n} apontamento(s)</span><button class="npsx" title="fechar">✕</button></div><textarea class="npsta" readonly></textarea><div class="npsf"><button class="btn btn-o" id="nps-copy" style="flex:1">Copiar texto</button><a class="btn btn-g" id="nps-wa" target="_blank" rel="noopener" style="flex:1">Abrir no WhatsApp</a></div></div>`;
+ document.body.appendChild(wrap);
+ wrap.querySelector('.npsta').value=r.text;
+ wrap.querySelector('#nps-wa').href='https://wa.me/?text='+encodeURIComponent(r.text);
+ wrap.querySelector('.npsx').onclick=()=>wrap.remove();
+ wrap.onclick=e=>{if(e.target===wrap)wrap.remove();};
+ wrap.querySelector('#nps-copy').onclick=()=>{const b=wrap.querySelector('#nps-copy');const done=()=>{b.textContent='✓ copiado';};navigator.clipboard?navigator.clipboard.writeText(r.text).then(done).catch(()=>{const ta=wrap.querySelector('.npsta');ta.select();document.execCommand('copy');done();}):(()=>{const ta=wrap.querySelector('.npsta');ta.select();document.execCommand('copy');done();})();};
+}
 function bindApont(){
  const ro=!canEdit('apont');
+ if($('#ap-nps'))$('#ap-nps').onclick=openNPS;
  const pcpSel=$('#ap-pcp'),ativSel=$('#ap-ativ');
  const setPrev=()=>{const p=PCPS.find(x=>x.k===pcpSel.value);const a=p&&p.grupos.flatMap(g=>g.a).find(x=>x.id===ativSel.value);const pv=$('#ap-prev'),q=$('#ap-qtd');if(a){const tot=a.tot||0,ex=a.ex||0,saldo=Math.max(0,tot-ex),dia=a.dur?Math.round(tot/a.dur):0;if(q)q.placeholder='prev. saldo '+saldo.toLocaleString('pt-BR');if($('#ap-un')&&!$('#ap-un').value)$('#ap-un').value=a.un||'';if(pv)pv.innerHTML=`previsto total <b>${tot.toLocaleString('pt-BR')} ${a.un||''}</b> · já executado ${ex.toLocaleString('pt-BR')} · saldo <b>${saldo.toLocaleString('pt-BR')}</b> · ritmo ~${dia}/dia`;}else if(pv)pv.innerHTML='';};
  const fillAtiv=()=>{const p=PCPS.find(x=>x.k===pcpSel.value);const opts=[];p.grupos.forEach(g=>g.a.forEach(a=>opts.push(`<option value="${a.id}">${a.n}</option>`)));ativSel.innerHTML=opts.join('');setPrev();};
