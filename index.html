@@ -2,8 +2,12 @@
 <html lang="pt-BR">
 <head>
 <meta charset="utf-8">
-<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <meta name="theme-color" content="#2E3192">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<meta name="apple-mobile-web-app-title" content="Legacy 219">
 <title>Plataforma Engeko · Obra 219 Legacy</title>
 <link rel="manifest" href="manifest.json">
 <link rel="icon" href="favicon.png" type="image/png">
@@ -60,10 +64,24 @@ select.inp{appearance:none}textarea.inp{resize:vertical;min-height:62px;font-fam
 .topbar{position:sticky;top:0;z-index:30;display:flex;align-items:center;gap:14px;padding:10px 18px;background:rgba(9,12,20,.9);backdrop-filter:blur(10px);border-bottom:1px solid var(--line)}
 .topbar .ob{font:800 11px Inter;letter-spacing:.1em;color:var(--mut);border-left:1px solid var(--line2);padding-left:13px}
 .topbar .sp{flex:1}
-.nav{display:flex;gap:3px;flex-wrap:wrap}
-.nav button{background:none;border:0;color:var(--mut);font:800 12px Inter;padding:7px 11px;border-radius:8px;cursor:pointer;transition:.12s;white-space:nowrap}
+.nav{display:flex;flex-direction:column;gap:3px}
+.nav button{background:none;border:0;color:var(--mut);font:800 13px Inter;padding:11px 12px;border-radius:9px;cursor:pointer;transition:.12s;white-space:nowrap;text-align:left;width:100%;display:flex;align-items:center;gap:11px}
+.nav button .ni{font-size:15px;width:20px;text-align:center;opacity:.9}
 .nav button:hover{color:var(--ink);background:#141b28}
 .nav button.on{color:#fff;background:rgba(46,49,146,.4);box-shadow:inset 0 0 0 1px rgba(91,107,255,.35)}
+/* menu lateral retrátil */
+.menubtn{background:none;border:0;color:var(--ink);font-size:21px;cursor:pointer;padding:3px 8px;border-radius:8px;line-height:1}
+.menubtn:hover{background:#141b28}
+.vtitle{font:800 13px Inter;color:var(--ink);border-left:1px solid var(--line2);padding-left:13px}
+.side{position:fixed;top:0;left:0;bottom:0;width:236px;background:var(--panel);border-right:1px solid var(--line2);z-index:60;transform:translateX(-102%);transition:transform .22s ease;display:flex;flex-direction:column;padding:14px 12px;box-shadow:6px 0 30px rgba(0,0,0,.4)}
+.side.open{transform:none}
+.side-hd{display:flex;align-items:center;justify-content:space-between;margin-bottom:12px;padding-bottom:12px;border-bottom:1px solid var(--line)}
+.side-x{background:none;border:0;color:var(--mut);font-size:16px;cursor:pointer;padding:4px 8px;border-radius:7px}
+.side-x:hover{background:#141b28;color:var(--ink)}
+.side-ft{margin-top:auto;padding-top:12px;border-top:1px solid var(--line);font:700 10px Inter;letter-spacing:.06em;color:var(--mut2);text-transform:uppercase}
+.backdrop{position:fixed;inset:0;background:rgba(2,5,10,.55);z-index:55;opacity:0;pointer-events:none;transition:.2s}
+.backdrop.open{opacity:1;pointer-events:auto}
+html[data-theme="light"] .menubtn:hover,html[data-theme="light"] .side-x:hover{background:#e9eef6}
 .clock{font:800 14px Inter;color:#fff}.clock small{display:block;font:700 9.5px Inter;color:var(--mut);text-align:right}
 .uchip{display:flex;align-items:center;gap:8px;background:#0d121d;border:1px solid var(--line2);border-radius:30px;padding:4px 5px 4px 12px}
 .uchip .nm{font:800 11.5px Inter;color:#fff}
@@ -187,7 +205,9 @@ tr.clk{cursor:pointer}tr.clk:hover td{background:#141b28}
 /* seletor de equipe */
 .teamsel{border:1px solid var(--line2);border-radius:11px;background:var(--panel2);padding:9px;margin-top:2px}
 .teamsearch{width:100%;border:1px solid var(--line2);border-radius:8px;padding:8px 10px;font:600 13px Inter;color:var(--ink);background:var(--bg);margin-bottom:8px}
-.teamlist{max-height:190px;overflow:auto;display:flex;flex-direction:column;gap:3px}
+.teamlist{max-height:230px;overflow:auto;display:flex;flex-direction:column;gap:2px}
+.teamfn{font:800 9.5px Inter;letter-spacing:.06em;text-transform:uppercase;color:var(--navy-br);padding:9px 8px 3px;display:flex;justify-content:space-between;align-items:center;position:sticky;top:0;background:var(--panel2);z-index:1}
+.teamfn span{color:var(--mut2);font-weight:700}
 .teamrow{display:flex;align-items:center;gap:9px;padding:6px 8px;border-radius:7px;cursor:pointer;font:600 12px Inter;color:var(--ink)}
 .teamrow:hover{background:var(--panel)}
 .teamrow.sel{background:rgba(46,49,146,.16)}
@@ -240,7 +260,9 @@ html[data-theme="light"] .chipx{color:#2e3192;background:#e6e8ff;border-color:#c
 
 .ftr{position:relative;z-index:1;text-align:center;padding:18px;color:var(--mut2);font:700 11px Inter;border-top:1px solid var(--line);margin-top:22px}
 @media(max-width:1040px){.grid2{grid-template-columns:1fr}.kstrip{grid-template-columns:repeat(3,1fr)}.frs{grid-template-columns:repeat(2,1fr)}.ap-grid{grid-template-columns:1fr}}
-@media(max-width:640px){.kstrip{grid-template-columns:repeat(2,1fr)}.frs{grid-template-columns:1fr}.topbar .ob{display:none}.clima{grid-template-columns:1fr}}
+@media(max-width:860px){.vtitle{display:none}.topbar .wx{display:none}}
+@media(max-width:640px){.kstrip{grid-template-columns:repeat(2,1fr)}.frs{grid-template-columns:1fr}.topbar .ob,.topbar .clock{display:none}.clima{grid-template-columns:1fr}.topbar{padding:9px 12px;gap:9px}.uchip .nm{display:none}.wrap{padding:14px 12px 40px}.side{width:82vw;max-width:300px}.ap-grid{grid-template-columns:1fr}}
+@media(display-mode:standalone){.topbar{padding-top:calc(10px + env(safe-area-inset-top))}}
 
 /* ===================== TEMA CLARO (app todo) ===================== */
 html[data-theme="light"]{
@@ -310,9 +332,10 @@ html[data-theme="light"] .xlog{color:var(--mut)}
 <!-- APP -->
 <div id="app" class="hide">
   <div class="topbar">
+    <button class="menubtn" id="menu-tg" title="Menu" aria-label="Abrir menu">☰</button>
     <div class="brand sm"><img src="engeko_logo.png" alt="Engeko"></div>
     <div class="ob">OBRA 219 · LEGACY</div>
-    <div class="nav" id="nav"></div>
+    <div class="vtitle" id="vtitle"></div>
     <div class="sp"></div>
     <div class="wx" id="wx" title="Previsão do tempo — Araras/SP"><small>tempo…</small></div>
     <div class="clock mono" id="clk">--:--:--<small id="clk-d">—</small></div>
@@ -320,6 +343,12 @@ html[data-theme="light"] .xlog{color:var(--mut)}
     <button class="thbtn" id="u-theme" title="Alternar tema claro/escuro">☀</button>
     <button class="xlog" id="u-out" title="Sair">⎋</button>
   </div>
+  <aside class="side" id="side">
+    <div class="side-hd"><div class="brand sm"><img src="engeko_logo.png" alt="Engeko"></div><button class="side-x" id="side-x" aria-label="Fechar menu">✕</button></div>
+    <div class="nav" id="nav"></div>
+    <div class="side-ft">ENGEKO · Obra 219 Legacy</div>
+  </aside>
+  <div class="backdrop" id="backdrop"></div>
   <div class="wrap" id="main"></div>
   <div class="ftr">ENGEKO Engenharia · Obra 219 Legacy — Nestlé Araras/SP · plataforma interna de planejamento e campo</div>
 </div>
@@ -537,7 +566,7 @@ function startApSync(){fetchAp().then(()=>{if(!CUR)return;if(VIEW==='painel')ren
 
 /* ===================== ROSTER / EQUIPE / EQUIPAMENTOS / TEMPO ===================== */
 let ROSTER=[];let apTeam=[];                 /* equipe selecionada no apontamento */
-const ENC_RX=/encarreg|mestre|supervisor de obra|supervisor de produ/i;
+const ENC_RX=/encarregad/i;  /* só quem tem a função de encarregado */
 const encList=()=>ROSTER.filter(p=>ENC_RX.test(p.f)).sort((a,b)=>a.n<b.n?-1:1);
 const equipeList=()=>ROSTER.filter(p=>p.mo==='MOD').sort((a,b)=>a.n<b.n?-1:1);
 fetch('roster.json').then(r=>r.json()).then(d=>{ROSTER=d;if(CUR&&VIEW==='apont'&&!document.querySelector('#ap-teamlist .teamrow'))render();}).catch(()=>{});
@@ -563,11 +592,12 @@ function loadWx(){
 }
 
 /* ===================== MÓDULOS ===================== */
-const MODS=['painel','cronograma','marcos','pcp','apont','levant','efetivo','estacas','proj','refeitorio'];
+const MODS=['painel','cronograma','marcos','pcp','apont','efetivo','estacas','proj','refeitorio'];
+const MODICON={painel:'▣',cronograma:'▦',marcos:'◆',pcp:'☑',apont:'✎',levant:'📐',efetivo:'👥',estacas:'⬡',proj:'🧊',refeitorio:'🍽'};
 const MODLABEL={painel:'Painel',cronograma:'Cronograma',marcos:'Marcos',pcp:'PCP',apont:'Apontamento',levant:'Levantamento',efetivo:'Efetivo',estacas:'Estacas',proj:'Projetos 3D',refeitorio:'Refeitório'};
 let VIEW='painel',apState=null;
 
-function go(v){VIEW=v;document.querySelectorAll('#nav button').forEach(b=>b.classList.toggle('on',b.dataset.v===v));render();window.scrollTo({top:0,behavior:'smooth'});}
+function go(v){VIEW=v;document.querySelectorAll('#nav button').forEach(b=>b.classList.toggle('on',b.dataset.v===v));const vt=$('#vtitle');if(vt)vt.textContent=MODLABEL[v]||'';render();window.scrollTo({top:0,behavior:'smooth'});}
 
 function render(){
  const m=$('#main');
@@ -1003,7 +1033,18 @@ function bindApont(){
  // equipe (multi-seleção do efetivo)
  apTeam=[];const tlist=$('#ap-teamlist'),tq=$('#ap-teamq'),tch=$('#ap-teamchips'),tn=$('#ap-eqn');const roster=equipeList();
  const drawChips=()=>{if(tn)tn.textContent=apTeam.length?`· ${apTeam.length} selecionados`:'';if(tch){tch.innerHTML=apTeam.map(n=>`<span class="chipx">${n.split(' ').slice(0,2).join(' ')}<b data-n="${n}">✕</b></span>`).join('');tch.querySelectorAll('b').forEach(b=>b.onclick=()=>{apTeam=apTeam.filter(x=>x!==b.dataset.n);drawRows();drawChips();});}};
- const drawRows=()=>{if(!tlist)return;const q=(tq?tq.value:'').toLowerCase();const f=roster.filter(p=>!q||p.n.toLowerCase().includes(q)||p.f.toLowerCase().includes(q)).slice(0,150);tlist.innerHTML=f.map(p=>`<label class="teamrow ${apTeam.includes(p.n)?'sel':''}"><input type="checkbox" ${apTeam.includes(p.n)?'checked':''} data-n="${p.n}" ${ro?'disabled':''}><span>${p.n}</span><span class="fn">${p.f}${p.t?' · '+p.e:''}</span></label>`).join('')||'<p style="font:600 11px Inter;color:var(--mut2);padding:8px">nenhum nome encontrado</p>';tlist.querySelectorAll('input').forEach(c=>c.onchange=()=>{const n=c.dataset.n;if(c.checked){if(!apTeam.includes(n))apTeam.push(n);}else apTeam=apTeam.filter(x=>x!==n);c.closest('.teamrow').classList.toggle('sel',c.checked);drawChips();});};
+ const TEAMPRI=['Encarregado','Armador','Carpinteiro','Pedreiro','Ajudante','Operador','Marteleteiro','Montador','Instalador','Soldador','Motorista','Servente','Eletricista','Mangoteiro'];
+ const drawRows=()=>{if(!tlist)return;const q=(tq?tq.value:'').toLowerCase();
+   const f=roster.filter(p=>!q||p.n.toLowerCase().includes(q)||p.f.toLowerCase().includes(q));
+   const byF={};f.forEach(p=>{(byF[p.f]=byF[p.f]||[]).push(p);});
+   const ord=Object.keys(byF).sort((a,b)=>{const ia=TEAMPRI.findIndex(x=>a.includes(x)),ib=TEAMPRI.findIndex(x=>b.includes(x));return (ia<0?99:ia)-(ib<0?99:ib)||a.localeCompare(b);});
+   let html='';
+   ord.forEach(fn=>{const mem=byF[fn];const sel=mem.filter(p=>apTeam.includes(p.n)).length;
+     html+=`<div class="teamfn">${esc(fn)}<span>${sel?sel+' / ':''}${mem.length}</span></div>`;
+     html+=mem.map(p=>`<label class="teamrow ${apTeam.includes(p.n)?'sel':''}"><input type="checkbox" ${apTeam.includes(p.n)?'checked':''} data-n="${p.n}" ${ro?'disabled':''}><span>${p.n}</span>${p.t?`<span class="fn">${p.e}</span>`:''}</label>`).join('');
+   });
+   tlist.innerHTML=html||'<p style="font:600 11px Inter;color:var(--mut2);padding:8px">nenhum nome encontrado</p>';
+   tlist.querySelectorAll('input').forEach(c=>c.onchange=()=>{const n=c.dataset.n;if(c.checked){if(!apTeam.includes(n))apTeam.push(n);}else apTeam=apTeam.filter(x=>x!==n);c.closest('.teamrow').classList.toggle('sel',c.checked);drawChips();});};
  if(tq)tq.oninput=drawRows;drawRows();drawChips();
  // equipamentos (com lista reutilizável)
  const eqp=$('#ap-eqp');if(!$('#eqdl')){const dl=document.createElement('datalist');dl.id='eqdl';dl.innerHTML=eqList().map(e=>`<option value="${e}">`).join('');document.body.appendChild(dl);}
@@ -1034,11 +1075,16 @@ $('#lg-enter').onclick=()=>{
  const u=USERS[+$('#lg-user').value];CUR=u;const pf=PERFIS[u.perfil];
  $('#login').classList.add('hide');$('#app').classList.remove('hide');
  $('#u-nm').textContent=u.nome;const pfEl=$('#u-pf');pfEl.textContent=pf.label;pfEl.className='pf '+pf.cls;$('#u-av').textContent=ini(u.nome);
- $('#nav').innerHTML=MODS.map(m=>`<button data-v="${m}">${MODLABEL[m]}</button>`).join('');
- document.querySelectorAll('#nav button').forEach(b=>b.onclick=()=>go(b.dataset.v));
+ $('#nav').innerHTML=MODS.map(m=>`<button data-v="${m}"><span class="ni">${MODICON[m]||'•'}</span>${MODLABEL[m]}</button>`).join('');
+ document.querySelectorAll('#nav button').forEach(b=>b.onclick=()=>{go(b.dataset.v);toggleSide(false);});
  go('painel');
  startApSync();
 };
+function toggleSide(open){const s=$('#side'),b=$('#backdrop');if(!s)return;const o=open!==undefined?open:!s.classList.contains('open');s.classList.toggle('open',o);b.classList.toggle('open',o);}
+if($('#menu-tg'))$('#menu-tg').onclick=()=>toggleSide();
+if($('#side-x'))$('#side-x').onclick=()=>toggleSide(false);
+if($('#backdrop'))$('#backdrop').onclick=()=>toggleSide(false);
+addEventListener('keydown',e=>{if(e.key==='Escape')toggleSide(false);});
 $('#u-out').onclick=()=>{$('#app').classList.add('hide');$('#login').classList.remove('hide');CUR=null;};
 
 /* ===================== TEMA (claro/escuro · app todo) ===================== */
@@ -1068,6 +1114,8 @@ fetch('curva_s49.json').then(r=>r.json()).then(d=>{CURVA=d;if(CUR&&(VIEW==='pain
 fetch('gantt_lb2.json').then(r=>r.json()).then(d=>{LOOK=d;if(CUR&&VIEW==='cronograma')drawGantt3w($('#gantt3w'));}).catch(()=>{});
 /* previsão do tempo */
 loadWx();setInterval(loadWx,1800000);
+/* service worker (instalável como app) */
+if('serviceWorker' in navigator){addEventListener('load',()=>{navigator.serviceWorker.register('sw.js').catch(()=>{});});}
 </script>
 </body>
 </html>
