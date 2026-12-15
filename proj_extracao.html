@@ -218,6 +218,20 @@ body.only3d{overflow:hidden}
 .nudge button{font:12px var(--mono);padding:4px 8px;min-width:32px}
 .muted.bad{color:var(--bad)}
 @media (max-width:820px){.app{grid-template-columns:1fr}}
+/* ===== 3D em primeiro plano: painel e tabela flutuantes (abre/fecha) ===== */
+.app:not(.par){grid-template-columns:1fr!important;grid-template-rows:auto minmax(0,1fr)!important;height:100dvh!important}
+.app:not(.par)>.view{grid-column:1/-1!important;grid-row:2!important;min-height:0}
+.app:not(.par)>aside{position:fixed;top:58px;right:10px;bottom:66px;grid-row:auto!important;grid-column:auto!important;width:min(366px,93vw);border:1px solid var(--line);border-radius:13px;box-shadow:0 18px 54px rgba(0,0,0,.45);z-index:46;transform:translateX(120%);transition:transform .22s ease;padding-top:34px}
+body.panel-open .app:not(.par)>aside{transform:none}
+.app:not(.par)>.tablewrap{position:fixed;left:10px;right:10px;bottom:10px;grid-row:auto!important;grid-column:auto!important;max-height:48vh;border:1px solid var(--line);border-radius:13px;box-shadow:0 18px 54px rgba(0,0,0,.45);z-index:45;transform:translateY(140%);transition:transform .22s ease}
+body.table-open .app:not(.par)>.tablewrap{transform:none}
+.fab3{position:fixed;z-index:47;background:var(--panel);border:1px solid var(--line);border-radius:999px;padding:10px 15px;font:600 13px var(--body);color:var(--fg);box-shadow:0 7px 22px rgba(0,0,0,.35);cursor:pointer;display:inline-flex;gap:8px;align-items:center;-webkit-tap-highlight-color:transparent}
+#fab-panel{right:12px;bottom:12px}#fab-table{left:12px;bottom:12px}
+body.panel-open #fab-panel{background:var(--accent);color:#fff;border-color:var(--accent)}
+body.table-open #fab-table{background:var(--accent);color:#fff;border-color:var(--accent)}
+.px3{position:absolute;top:7px;right:9px;width:29px;height:29px;border-radius:50%;border:1px solid var(--line);background:var(--bg);color:var(--fg);font:400 18px/1 var(--body);cursor:pointer;z-index:3;display:flex;align-items:center;justify-content:center}
+.app.par .fab3{display:none}
+@media (max-width:560px){.app:not(.par)>aside{width:94vw;top:52px;bottom:62px}.app:not(.par)>.tablewrap{max-height:52vh}}
 </style>
 <template id="ui">
 <div class="app">
@@ -2446,5 +2460,25 @@ if(ONLINE){ claude.use('artifact').then(a=>{ art=a; canSave=!!a; dirty(); }); cl
 else { canSave=true; $('save').textContent='Salvar arquivo'; dirty(); }
 })();
 </script>
-
+<script>
+/* 3D-first: painéis flutuantes + abrir ao selecionar um bloco (aditivo, não mexe no viewer) */
+(function(){
+ function mount(){
+   const aside=document.querySelector('aside'), selp=document.getElementById('selp'), tw=document.querySelector('.tablewrap');
+   if(!aside||!selp){return setTimeout(mount,250);}
+   if(document.getElementById('fab-panel'))return;
+   const B=document.body;
+   const fp=document.createElement('button');fp.id='fab-panel';fp.className='fab3';fp.type='button';fp.innerHTML='⚙ Detalhes / avanço';
+   const ft=document.createElement('button');ft.id='fab-table';ft.className='fab3';ft.type='button';ft.innerHTML='☰ Lista';
+   B.appendChild(fp);B.appendChild(ft);
+   fp.onclick=()=>B.classList.toggle('panel-open');
+   ft.onclick=()=>B.classList.toggle('table-open');
+   const mkX=(host,cls)=>{const x=document.createElement('button');x.className='px3';x.type='button';x.innerHTML='×';x.title='Fechar';x.onclick=()=>B.classList.remove(cls);host.appendChild(x);};
+   mkX(aside,'panel-open'); if(tw)mkX(tw,'table-open');
+   let last='';
+   new MutationObserver(()=>{const t=selp.textContent.trim();if(t&&t!==last){B.classList.add('panel-open');}last=t;}).observe(selp,{childList:true,subtree:true,characterData:true});
+ }
+ if(document.readyState!=='loading')mount();else addEventListener('DOMContentLoaded',mount);
+})();
+</script>
 </body></html>
