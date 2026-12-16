@@ -252,6 +252,13 @@ html[data-theme="light"] .chipx{color:#2e3192;background:#e6e8ff;border-color:#c
 .npsta{flex:1;min-height:300px;border:0;padding:14px 16px;font:600 12.5px/1.55 ui-monospace,Menlo,Consolas,monospace;color:var(--ink);background:var(--panel2);resize:none;white-space:pre-wrap;outline:none}
 .npsf{display:flex;gap:10px;padding:12px 16px;border-top:1px solid var(--line)}
 .npsf .btn{text-decoration:none;display:inline-flex;align-items:center;justify-content:center}
+/* mapa 3D no apontamento */
+.map3dmodal{position:fixed;inset:0;background:rgba(3,6,12,.8);display:flex;align-items:center;justify-content:center;z-index:1000;padding:14px}
+.map3dbox{background:var(--panel);border:1px solid var(--line2);border-radius:14px;width:min(1200px,98vw);height:min(94vh,900px);display:flex;flex-direction:column;overflow:hidden;box-shadow:0 24px 70px rgba(0,0,0,.6)}
+.map3dhd{display:flex;align-items:center;gap:12px;padding:11px 14px;border-bottom:1px solid var(--line);flex-wrap:wrap}
+.map3dhd b{font:800 13.5px Inter;color:var(--ink)}.map3dhd span{font:600 11px Inter;color:var(--mut)}
+.map3dhd .map3dx{margin-left:auto;background:var(--panel2);border:1px solid var(--line2);color:var(--ink);font:800 11.5px Inter;padding:7px 13px;border-radius:9px;cursor:pointer}
+.map3dbox iframe{flex:1;width:100%;border:0;background:#fff}
 
 /* curve */
 .curvewrap{overflow-x:auto}
@@ -487,6 +494,15 @@ const PROJ=[
  {f:'proj_muro.html',t:'Muro 3D · execução',d:'Sequência de concretagem',ic:'🧱'},
  {f:'maquete.html',t:'Maquete 3D geral da obra',d:'IFC pré-moldado · patolagem guindaste',ic:'🏢'}
 ];
+/* frente/PCP → viewer 3D para marcar o executado por bloco/estaca */
+const FRENTE3D={extracao:{f:'proj_extracao.html',t:'Fundação 3D · Extração'},muro:{f:'proj_muro.html',t:'Muro 3D · execução'}};
+function openMap3D(key){const m=FRENTE3D[key];if(!m)return;
+ const wrap=document.createElement('div');wrap.className='map3dmodal';
+ wrap.innerHTML=`<div class="map3dbox"><div class="map3dhd"><b>🧊 ${m.t} — marque o executado</b><span>clique no bloco/estaca e marque o serviço (armação · forma · concreto · magro)</span><button class="map3dx" title="fechar">✕ fechar</button></div><iframe src="${m.f}" title="${esc(m.t)}" allow="fullscreen"></iframe></div>`;
+ document.body.appendChild(wrap);
+ const close=()=>wrap.remove();
+ wrap.querySelector('.map3dx').onclick=close;
+ wrap.addEventListener('keydown',e=>{if(e.key==='Escape')close();});}
 
 /* ===================== MARCOS (datas da LB2 · 219-EGK-CF-LEGACY-LB02-S49) ===================== */
 /* lb2 = Finish do cronograma vigente LB2 · base = linha de base anterior · pct = % plano */
@@ -842,7 +858,7 @@ function vApont(){
        <div><label class="fld" style="margin:0"><span style="display:block;font:800 10.5px Inter;letter-spacing:.1em;text-transform:uppercase;color:var(--mut);margin-bottom:6px">Frente / PCP</span><select class="inp" id="ap-pcp" ${ro?'disabled':''}>${pcpOpts}</select></label></div>
        <div><span style="display:block;font:800 10.5px Inter;letter-spacing:.1em;text-transform:uppercase;color:var(--mut);margin-bottom:6px">Atividade</span><select class="inp" id="ap-ativ" ${ro?'disabled':''}></select></div>
        <div><span style="display:block;font:800 10.5px Inter;letter-spacing:.1em;text-transform:uppercase;color:var(--mut);margin-bottom:6px">Encarregado</span><select class="inp" id="ap-enc" ${ro?'disabled':''}><option value="">— selecione —</option>${encList().map(p=>`<option value="${p.n}">${p.n} · ${p.f}</option>`).join('')}<option value="__outro">Outro…</option></select></div>
-       <div><span style="display:block;font:800 10.5px Inter;letter-spacing:.1em;text-transform:uppercase;color:var(--mut);margin-bottom:6px">Quantidade executada</span><input class="inp" id="ap-qtd" type="number" step="0.01" placeholder="0" ${ro?'disabled':''}><div class="qtd-prev" id="ap-prev"></div></div>
+       <div><span style="display:block;font:800 10.5px Inter;letter-spacing:.1em;text-transform:uppercase;color:var(--mut);margin-bottom:6px">Quantidade executada</span><input class="inp" id="ap-qtd" type="number" step="0.01" placeholder="0" ${ro?'disabled':''}><div class="qtd-prev" id="ap-prev"></div><button type="button" class="btn btn-g map3d-btn" id="ap-3d" hidden style="margin-top:7px;padding:7px 12px;font-size:11.5px">🧊 Marcar no mapa 3D</button></div>
        <div class="ap-full"><span style="display:block;font:800 10.5px Inter;letter-spacing:.1em;text-transform:uppercase;color:var(--mut);margin-bottom:6px">Equipe — selecione os participantes <span id="ap-eqn" style="color:var(--navy-br)"></span></span>
          <div class="teamsel">
            <input class="teamsearch" id="ap-teamq" placeholder="buscar nome ou função…" ${ro?'disabled':''}>
@@ -1027,7 +1043,9 @@ function bindApont(){
  if(apState){pcpSel.value=apState.pk;}
  fillAtiv();
  if(apState&&apState.aid){ativSel.value=apState.aid;setPrev();}
- pcpSel.onchange=fillAtiv;ativSel.onchange=setPrev;
+ const syncMap3d=()=>{const b=$('#ap-3d');if(!b)return;const m=FRENTE3D[pcpSel.value];b.hidden=!m;if(m)b.onclick=()=>openMap3D(pcpSel.value);};
+ syncMap3d();
+ pcpSel.onchange=()=>{fillAtiv();syncMap3d();};ativSel.onchange=setPrev;
  // encarregado (opção "Outro")
  const encSel=$('#ap-enc');if(encSel)encSel.onchange=()=>{if(encSel.value==='__outro'){const nm=(prompt('Nome do encarregado:')||'').trim();if(nm){const o=document.createElement('option');o.value=nm;o.textContent=nm;encSel.insertBefore(o,encSel.lastChild);encSel.value=nm;}else encSel.value='';}};
  // equipe (multi-seleção do efetivo)
